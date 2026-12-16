@@ -117,8 +117,8 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
 /* ---------- layout ---------- */
 .workspace{flex:1;display:flex;min-height:0}
 .sidebar{width:262px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.tabs button{border-radius:0;font-size:13.5px;color:var(--muted);padding:9px 2px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.tabs button{border-radius:0;font-size:12.5px;color:var(--muted);padding:9px 1px}
 .tabs button.active{color:var(--accent2);font-weight:800;box-shadow:inset 0 -3px 0 var(--accent)}
 .tabs button:hover{background:#f2f6f8}
 .side-body{flex:1;overflow-y:auto;padding:12px}
@@ -170,6 +170,46 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
 .fcard.soon{opacity:.78}
 .fcard .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--accent2);background:#dff2f4;border-radius:999px;padding:2px 9px;margin-bottom:8px}
 .fcard.soon .tag{color:var(--warn);background:#fef0e2}
+
+
+/* ---------- 原圖片編輯 ---------- */
+.overlay.image-editing{cursor:default}
+.img-hit{cursor:move}
+.img-resize{cursor:nwse-resize}
+.img-page-heading{font-size:13px;margin:14px 0 7px;color:var(--accent2)}
+.img-item{display:grid;grid-template-columns:64px 1fr;gap:9px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:7px;background:#fff;cursor:pointer}
+.img-item:hover{background:#f2f8f9}
+.img-item.active{border-color:#e03131;background:#fff5f5;box-shadow:0 0 0 1px #e03131}
+.img-item:focus-visible{outline:2px solid #35b6c2;outline-offset:1px}
+.img-thumb{width:64px;height:52px;object-fit:contain;background:#eef2f7;border:1px solid #e3e8ef;border-radius:7px}
+.img-info{min-width:0}
+.img-info b{font-size:13.5px}
+.img-meta{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px;word-break:break-word}
+.img-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#eef2f7;color:#344054}
+.badge.ok{color:var(--accent2);background:#dff2f4}
+.badge.warn{color:var(--warn);background:#fef0e2}
+.badge.bad{color:#b42318;background:#fef3f2}
+.img-detail{border:1px solid #9fd3da;border-radius:12px;background:#f2f8f9;padding:12px;margin-bottom:12px}
+.img-detail h3{margin:0 0 4px;font-size:15px}
+.img-warning{border:1px solid #f2c94c;background:#fff8e1;color:#7a4b00;border-radius:9px;padding:8px 10px;font-size:12.5px;line-height:1.6;margin:8px 0}
+.img-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.img-nums label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.img-nums input{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:36px;background:#fff;color:var(--ink)}
+.image-action-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;background:var(--bar);color:#fff;border-radius:14px;padding:8px 10px;display:flex;gap:6px;align-items:center;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center;box-shadow:0 12px 36px rgba(20,30,45,.4)}
+.image-action-bar[hidden]{display:none}
+.image-action-bar button{background:var(--bar2);border:1px solid #3a4c63;color:#eef2f7;font-size:13.5px;padding:6px 10px}
+.image-action-bar button.primary{background:var(--accent);border-color:var(--accent);font-weight:700}
+.image-action-bar button.danger{background:#b42318;border-color:#b42318;font-weight:700}
+.cutout-bg-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.cutout-bg-row select{flex:1;min-width:180px}
+.cutout-warn{border:1px solid #f2c94c;background:#fff8e1;color:#7a4b00;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7;margin:10px 0}
+.cutout-warn ul{margin:4px 0 0;padding-left:19px}
+#imageActionText{font-size:13px;line-height:1.45;max-width:300px}
+@media (max-width:760px){
+  #imageActionText{flex-basis:100%;text-align:center;max-width:none}
+  .image-action-bar{left:10px;right:10px;transform:none}
+}
 
 /* ---------- note editor / toast ---------- */
 .note-editor{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 36px rgba(20,30,45,.3);padding:14px;z-index:50;display:none}
@@ -247,6 +287,8 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
   <button class="tool" data-tool="ellipse" title="圓形">◯<span class="lbl">圓形</span></button>
   <button class="tool" data-tool="stamp" title="點一下蓋圖章">⬢<span class="lbl">圖章</span></button>
   <button class="tool" data-tool="crop" title="框選範圍，匯出成 PNG 截圖">⛶<span class="lbl">框選截圖</span></button>
+  <button class="tool" data-tool="cutout" title="框選與整頁黏在一起的圖片，擷取成獨立圖片後拖移、縮放或刪除">✂<span class="lbl">框選擷取</span></button>
+  <button class="tool" data-tool="imageEdit" title="選取原 PDF 圖片，刪除、拖移或縮放">🖼<span class="lbl">原圖</span></button>
   <span class="sep"></span>
   <div class="swatches" id="swatches" aria-label="顏色"></div>
   <input type="color" id="colorInput" value="#e03131" aria-label="自訂顏色">
@@ -285,6 +327,11 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
     <button class="dbtn" id="insertImageBtn">插入圖片…</button>
   </span>
   <span class="sep"></span>
+  <span class="grp"><span class="glab">圖片編輯</span>
+    <button class="dbtn" id="imageEditBtn">圖片刪除／移動</button>
+    <button class="dbtn" id="cutoutBtn" title="圖片與整頁黏在一起時，框選擷取成獨立圖片再移動">框選擷取移動</button>
+  </span>
+  <span class="sep"></span>
   <span class="grp"><span class="glab">匯出</span>
     <button class="dbtn" id="exportImageBtn">匯出頁面圖片…</button>
     <button class="dbtn" id="exportTextBtn">匯出文字…</button>
@@ -295,11 +342,12 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
   <aside class="sidebar" id="sidebar">
     <div class="tabs" role="tablist">
       <button data-tab="thumbs" class="active">縮圖</button>
-      <button data-tab="organize">整理頁面</button>
+      <button data-tab="organize">整理</button>
+      <button data-tab="images">圖片 <span id="imageCount"></span></button>
       <button data-tab="bookmarks">書籤 <span id="bmCount"></span></button>
       <button data-tab="form">表單 <span id="formCount"></span></button>
       <button data-tab="annos">批註 <span id="annoCount"></span></button>
-      <button data-tab="search">搜尋結果</button>
+      <button data-tab="search">搜尋</button>
     </div>
     <div class="side-body" id="sideBody">
       <div class="side-empty">開啟 PDF 後，這裡會顯示每頁縮圖，點一下即可跳頁。</div>
@@ -311,7 +359,7 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
       <div class="drop" id="dropZone">
         <div style="font-size:44px" aria-hidden="true">📄</div>
         <h1>開啟一份 PDF，開始閱讀、批註與整理</h1>
-        <p>把 PDF 檔案拖進這個框，或按下方按鈕選檔。沒有檔案可先載入範例文件，試試批註、頁面整理、書籤、表單填寫、簽名與匯出，最後下載處理後的 PDF。</p>
+        <p>把 PDF 檔案拖進這個框，或按下方按鈕選檔。沒有檔案可先載入範例文件，試試批註、頁面整理、書籤、表單填寫、簽名、匯出、原圖片刪除／移動，以及圖片與整頁黏在一起時的框選擷取移動，最後下載處理後的 PDF。</p>
         <button class="btn primary big" id="openBtn2">選擇 PDF 檔案</button>
         <button class="btn ghost big" id="sampleBtn2">載入範例文件試用</button>
         <div class="privacy">檔案只在你的瀏覽器裡處理，不會上傳到任何伺服器。</div>
@@ -341,6 +389,18 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
             <li>AcroForm 表單填寫、儲存與壓平</li>
             <li>手寫簽名、圖片簽名、插入圖片</li>
             <li>匯出頁面圖片、文字、框選截圖</li>
+          </ul>
+        </section>
+        <section class="fcard">
+          <span class="tag">測試版・圖片編輯</span>
+          <h2>圖片刪除／移動／框選擷取</h2>
+          <ul>
+            <li>掃描各頁圖片物件，列出頁碼、尺寸、位置與縮圖，頁面上框選標示</li>
+            <li>刪除真正移除圖片繪製指令，不是蓋白框遮蓋</li>
+            <li>拖曳移動、拉角縮放或輸入數值，保留原圖畫質與圖層順序</li>
+            <li>圖片與整頁黏在一起（整頁掃描圖、背景圖）時，用「框選擷取」框住範圍，切成獨立圖片再拖移、縮放或刪除</li>
+            <li>框選擷取是切圖＋原位置補背景色，不是把原 PDF 結構拆開；背景非純白可能留方塊痕跡，框內文字會一併切走，放大太多可能模糊</li>
+            <li>支援取消、復原／重做圖片操作，下載新 PDF，原檔不動；範例第 4 頁是整頁黏合圖片測試頁</li>
           </ul>
         </section>
         <section class="fcard">
@@ -393,6 +453,16 @@ input[type=color]{width:34px;height:34px;border:1px solid var(--line);border-rad
       <button class="ok" id="modalOk">確定</button>
     </div>
   </div>
+</div>
+
+<div class="image-action-bar" id="imageActionBar" hidden role="toolbar" aria-label="圖片操作">
+  <span id="imageActionText"></span>
+  <button id="imageApplyBtn" class="primary js-image-apply">套用移動</button>
+  <button id="imageCancelBtn" class="js-image-cancel">取消</button>
+  <button id="imageDeleteBtn" class="danger js-image-delete">刪除圖片</button>
+  <button id="imageUndoBtn" class="js-image-undo">復原</button>
+  <button id="imageRedoBtn" class="js-image-redo">重做</button>
+  <button id="imageListBtn">圖片清單</button>
 </div>
 
 <div class="note-editor" id="noteEditor" role="dialog" aria-label="編輯註解">
@@ -475,8 +545,8 @@ window.__PDF_EMBEDDED_FONTS__={"FoxitDingbats.pfb":"AQAEAgABAQERQ2hyb21EaW5nYmF0
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
-var TOOL_NAMES={select:"選取",highlight:"螢光筆",note:"註解",text:"打字機",pen:"手繪",line:"直線",arrow:"箭頭",rect:"矩形",ellipse:"圓形",stamp:"圖章",crop:"框選截圖",placeImage:"放置圖片",image:"圖片",signature:"簽名"};
-var TOOL_HINT={select:"可選取文字；點批註可移動",highlight:"拖曳框選要標記的範圍",note:"點一下頁面放便利貼",text:"點一下頁面開始打字，Ctrl+Enter 完成",pen:"按住拖曳手繪",line:"拖曳畫直線",arrow:"拖曳畫箭頭",rect:"拖曳畫矩形",ellipse:"拖曳畫圓形",stamp:"點一下頁面蓋圖章",crop:"拖曳框選範圍，放開後下載 PNG 截圖",placeImage:"點一下頁面放置圖片／簽名"};
+var TOOL_NAMES={select:"選取",highlight:"螢光筆",note:"註解",text:"打字機",pen:"手繪",line:"直線",arrow:"箭頭",rect:"矩形",ellipse:"圓形",stamp:"圖章",crop:"框選截圖",cutout:"框選擷取",placeImage:"放置圖片",image:"圖片",signature:"簽名",imageEdit:"原圖編輯"};
+var TOOL_HINT={select:"可選取文字；點批註可移動",highlight:"拖曳框選要標記的範圍",note:"點一下頁面放便利貼",text:"點一下頁面開始打字，Ctrl+Enter 完成",pen:"按住拖曳手繪",line:"拖曳畫直線",arrow:"拖曳畫箭頭",rect:"拖曳畫矩形",ellipse:"拖曳畫圓形",stamp:"點一下頁面蓋圖章",crop:"拖曳框選範圍，放開後下載 PNG 截圖",cutout:"拖曳框住與整頁黏在一起的圖片，放開後擷取成獨立圖片再拖移",placeImage:"點一下頁面放置圖片／簽名",imageEdit:"點框選圖片後拖曳移動、拉右下角縮放，或按刪除"};
 
 var state={
   pdf:null, bytes:null, fileName:"", numPages:0,
@@ -488,7 +558,11 @@ var state={
   searchResults:[], searchIndex:-1, query:"",
   tab:"thumbs", uid:1,
   bookmarks:[], formFields:[], formValues:{}, formOriginal:{},
-  selectedPages:{}, pendingImage:null, docUndoStack:[], busy:false
+  selectedPages:{}, pendingImage:null, docUndoStack:[], busy:false,
+  imageItems:[], selectedImageId:null, pendingImageEdit:null,
+  imageScanning:false, imageError:"", imageErrors:[], imageTruncated:false,
+  imageUndoStack:[], imageRedoStack:[], imageEditCount:0,
+  pendingCutout:null
 };
 var pageEls=[]; // {wrap, canvas, textLayer, svg, g, rendered, rendering}
 var toastTimer=null;
@@ -606,15 +680,25 @@ document.querySelectorAll(".tool[data-tool]").forEach(function(b){
   b.onclick=function(){setTool(b.dataset.tool)};
 });
 function setTool(t){
+  var prevTool=state.tool;
+  if(t!=="cutout"&&state.pendingCutout&&!$("modalBack").classList.contains("open")){
+    var pc=state.pendingCutout; state.pendingCutout=null; renderAnnotations(pc.page);
+  }
   state.tool=t;
   document.querySelectorAll(".tool[data-tool]").forEach(function(b){b.classList.toggle("active",b.dataset.tool===t)});
   $("statusTool").innerHTML="工具：<b>"+TOOL_NAMES[t]+"</b>（"+TOOL_HINT[t]+"）";
   pageEls.forEach(function(p){if(p)styleOverlay(p.svg)});
+  if(state.pdf&&(t==="imageEdit"||prevTool==="imageEdit")){
+    for(var n=1;n<=state.numPages;n++)renderAnnotations(n);
+  }
+  if(t==="imageEdit"&&state.pdf&&window.innerWidth>760)openPanel("images");
+  updateImageControls();
 }
 function styleOverlay(svg){
   svg.classList.toggle("selecting",state.tool==="select");
-  svg.classList.toggle("drawing",["highlight","pen","line","arrow","rect","ellipse","crop"].indexOf(state.tool)>=0);
+  svg.classList.toggle("drawing",["highlight","pen","line","arrow","rect","ellipse","crop","cutout"].indexOf(state.tool)>=0);
   svg.classList.toggle("texting",["text","note","stamp","placeImage"].indexOf(state.tool)>=0);
+  svg.classList.toggle("image-editing",state.tool==="imageEdit");
 }
 
 /* ---------------- open document ---------------- */
@@ -668,6 +752,13 @@ function loadPdf(bytes,name,opts){
   state.rotation=preserve?(preserve.rotation||0):0;
   state.currentPage=preserve?(preserve.currentPage||1):1;
   state.selectedPages={};
+  state.imageItems=[]; state.selectedImageId=null; state.pendingImageEdit=null;
+  state.pendingCutout=null;
+  state.imageScanning=false; state.imageError=""; state.imageErrors=[];
+  state.imageTruncated=false;
+  state.imageEditCount=preserve?(preserve.imageEditCount||0):0;
+  if(!opts.keepImageHistory){state.imageUndoStack=[];state.imageRedoStack=[]}
+  $("imageCount").textContent="";
   if(!opts.keepDocHistory)state.docUndoStack=[];
   if(preserve&&preserve.scale)state.scale=preserve.scale;
   $("fileName").textContent=name; $("fileName").title=name;
@@ -723,6 +814,7 @@ function loadPdf(bytes,name,opts){
     if(!preserve)fitWidth(true);
     else $("zoomLabel").textContent=Math.round(state.scale*100)+"%";
     buildPages(); refreshSidePanel(); updateStatus(); updateUndoBtns(); updateDocUndoBtn();
+    scanImages();
     var cur=pageEls[state.currentPage];
     if(cur&&preserve)cur.wrap.scrollIntoView({block:"start"});
     if(!preserve)toast("已開啟 "+state.numPages+" 頁。可批註、整理頁面、填表單，完成後按「下載 PDF」。");
@@ -741,6 +833,96 @@ $("sampleBtn").onclick=$("sampleBtn2").onclick=function(){makeSample()};
 function makeSample(){
   if(!window.PDFLib){toast("範例產生器載入失敗，程式檔案可能不完整，請重新開啟完整版本。");return}
   var PDFDocument=PDFLib.PDFDocument, StandardFonts=PDFLib.StandardFonts, rgb=PDFLib.rgb;
+  function sampleImagePng(label,sub,color1,color2,size){
+    var c=document.createElement("canvas");
+    c.width=size||440; c.height=size?size:280;
+    var ctx=c.getContext("2d");
+    var grad=ctx.createLinearGradient(0,0,c.width,c.height);
+    grad.addColorStop(0,color1); grad.addColorStop(1,color2);
+    ctx.fillStyle=grad; ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle="rgba(255,255,255,0.28)";
+    ctx.beginPath(); ctx.arc(c.width*0.82,c.height*0.24,c.height*0.34,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(c.width*0.14,c.height*0.88,c.height*0.26,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#ffffff"; ctx.textAlign="center";
+    ctx.font="900 "+(size?54:52)+"px sans-serif";
+    ctx.fillText(label,c.width/2,c.height/2-4);
+    if(sub){
+      ctx.font="700 30px sans-serif";
+      ctx.fillText(sub,c.width/2,c.height/2+48);
+    }
+    return new Promise(function(resolve,reject){
+      c.toBlob(function(blob){
+        if(!blob){reject(new Error("sample image failed"));return}
+        blob.arrayBuffer().then(function(buf){resolve(new Uint8Array(buf))});
+      },"image/png");
+    });
+  }
+  /* 整頁黏合測試頁：整頁就是一張圖片（模擬掃描檔），中間的風景圖無法單獨選取，
+     必須用「框選擷取」切出來才能移動。底色刻意用米白，補白痕跡看得出來。 */
+  function sampleFusedPagePng(){
+    var c=document.createElement("canvas");
+    c.width=1190; c.height=1684;
+    var ctx=c.getContext("2d");
+    ctx.scale(2,2); /* 以下座標以 pt 計（595×842），2 倍解析度 */
+    ctx.fillStyle="#f7f1de"; ctx.fillRect(0,0,595,842);
+    ctx.fillStyle="#1d2735"; ctx.fillRect(0,0,595,86);
+    ctx.fillStyle="#8fd8de"; ctx.font="700 11px sans-serif"; ctx.textAlign="left";
+    ctx.fillText("FUSED FULL-PAGE IMAGE TEST",48,30);
+    ctx.fillStyle="#ffffff"; ctx.font="900 24px 'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif";
+    ctx.fillText("整頁掃描範例（圖片與整頁黏在一起）",48,64);
+    ctx.fillStyle="#344054"; ctx.font="15px 'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif";
+    var lines=[
+      "這一整頁就是一張圖片，就像掃描出來的 PDF：",
+      "文字和中間的風景圖全部黏在同一張圖裡，",
+      "在「圖片」面板只會看到一張整頁圖，無法單獨移動風景圖。",
+      "",
+      "試試看：按上方「框選擷取」，拖曳框住下方風景圖，",
+      "確認後它會變成獨立圖片，原位置補上背景色，",
+      "接著就能直接拖移、拉右下角縮放，或刪除。"
+    ];
+    lines.forEach(function(line,i){ctx.fillText(line,56,132+i*27)});
+    /* 風景圖（框選目標）：約 x 90–505、y 330–590（pt，左上原點） */
+    var px=90,py=330,pw=415,ph=260;
+    var sky=ctx.createLinearGradient(0,py,0,py+ph);
+    sky.addColorStop(0,"#7ec8e3"); sky.addColorStop(0.62,"#dff3f7"); sky.addColorStop(1,"#bfe3c8");
+    ctx.fillStyle=sky; ctx.fillRect(px,py,pw,ph);
+    ctx.fillStyle="#ffd43b";
+    ctx.beginPath(); ctx.arc(px+pw-78,py+58,34,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,0.9)";
+    [[px+86,py+52,44],[px+128,py+44,34],[px+238,py+70,38]].forEach(function(cl){
+      ctx.beginPath(); ctx.arc(cl[0],cl[1],cl[2]*0.55,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cl[0]+cl[2]*0.6,cl[1]+4,cl[2]*0.42,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle="#2f7d5b";
+    ctx.beginPath();
+    ctx.moveTo(px,py+ph); ctx.lineTo(px+120,py+96); ctx.lineTo(px+232,py+ph); ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#1f5c40";
+    ctx.beginPath();
+    ctx.moveTo(px+150,py+ph); ctx.lineTo(px+292,py+78); ctx.lineTo(px+pw,py+ph); ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(px+292,py+78); ctx.lineTo(px+268,py+112); ctx.lineTo(px+316,py+112); ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#3a7ca5"; ctx.fillRect(px,py+ph-42,pw,42);
+    ctx.fillStyle="rgba(255,255,255,0.75)";
+    for(var i=0;i<7;i++)ctx.fillRect(px+26+i*56,py+ph-30+(i%3)*8,34,3);
+    ctx.strokeStyle="#98a2b3"; ctx.lineWidth=2; ctx.strokeRect(px,py,pw,ph);
+    ctx.fillStyle="#344054"; ctx.font="13.5px 'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText("圖：山與湖（請框選這張圖擷取移動）",297,py+ph+30);
+    ctx.textAlign="left"; ctx.font="14px 'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif";
+    ctx.fillText("提醒：補白是切圖＋覆蓋背景色，不是把原圖結構拆開；",56,py+ph+78);
+    ctx.fillText("底色是米白時，選「自動取樣框邊色」痕跡會比較不明顯。",56,py+ph+104);
+    ctx.strokeStyle="#d7dde6"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(48,778); ctx.lineTo(547,778); ctx.stroke();
+    ctx.fillStyle="#667085"; ctx.font="10px sans-serif";
+    ctx.fillText("PDF tool prototype sample  -  page 4 of 4 (one fused image)",48,798);
+    return new Promise(function(resolve,reject){
+      c.toBlob(function(blob){
+        if(!blob){reject(new Error("sample fused page failed"));return}
+        blob.arrayBuffer().then(function(buf){resolve(new Uint8Array(buf))});
+      },"image/png");
+    });
+  }
   PDFDocument.create().then(function(doc){
     return Promise.all([doc.embedFont(StandardFonts.Helvetica),doc.embedFont(StandardFonts.HelveticaBold)])
     .then(function(fonts){
@@ -762,7 +944,12 @@ function makeSample(){
           "and clicking a result jumps straight to that page.",
           "",
           "You can also select this text with the mouse and copy it,",
-          "just like in a desktop PDF reader."]},
+          "just like in a desktop PDF reader.",
+          "",
+          "Image edit test: open Images (top bar), select",
+          "IMAGE A or B below, then delete, drag or resize.",
+          "Page 4 is one fused full-page image: use Cutout",
+          "to frame the picture there and move it."]},
         {title:"Page 2 - Reading and Annotation", lines:[
           "Reading tools in this prototype:",
           "- Thumbnails on the left, click to jump to a page",
@@ -778,7 +965,10 @@ function makeSample(){
           "- Move, recolor, delete, undo and redo",
           "",
           "Every annotation you add is listed in the panel.",
-          "Click an item in the list to jump back to it."]},
+          "Click an item in the list to jump back to it.",
+          "",
+          "Original images below can be deleted or moved",
+          "from the Images panel."]},
         {title:"Page 3 - Organize, Forms and Export", lines:[
           "Phase 2 adds document organizing: delete, rotate,",
           "duplicate and reorder pages, insert blank pages,",
@@ -811,7 +1001,7 @@ function makeSample(){
           y-=24;
         });
         page.drawLine({start:{x:48,y:64},end:{x:547,y:64},thickness:1,color:rgb(0.8,0.84,0.88)});
-        page.drawText("Phase 1 prototype sample  -  page "+(idx+1)+" of 3",{x:48,y:44,size:10,font:font,color:rgb(0.45,0.5,0.56)});
+        page.drawText("PDF tool prototype sample  -  page "+(idx+1)+" of 4",{x:48,y:44,size:10,font:font,color:rgb(0.45,0.5,0.56)});
       });
       // 範例表單（AcroForm）放在第 3 頁下方
       var p3=doc.getPage(2);
@@ -831,10 +1021,30 @@ function makeSample(){
         {title:"歡迎與批註",page:1,level:0},
         {title:"閱讀工具",page:2,level:0},
         {title:"批註工具",page:2,level:1},
-        {title:"整理、表單與匯出",page:3,level:0}
+        {title:"整理、表單與匯出",page:3,level:0},
+        {title:"整頁黏合圖片・框選擷取測試",page:4,level:0}
       ]);
       form.updateFieldAppearances=function(){}; // 避免存檔時重算表單外觀（中文值相容，見 applyFormValues）
-      return doc.save();
+      // 原圖片刪除／移動測試圖：A/B 可刪可移，右上角小圖每頁重複出現
+      return Promise.all([
+        sampleImagePng("IMAGE A","delete me","#0e7c86","#1971c2"),
+        sampleImagePng("IMAGE B","move me","#e8590c","#c2255c"),
+        sampleImagePng("PDF","","#c0392b","#7b241c",168),
+        sampleFusedPagePng()
+      ]).then(function(pngs){
+        return Promise.all(pngs.map(function(png){return doc.embedPng(png)}));
+      }).then(function(images){
+        var imageA=images[0], imageB=images[1], logo=images[2], fused=images[3];
+        doc.getPage(0).drawImage(imageA,{x:56,y:96,width:220,height:140});
+        doc.getPage(0).drawImage(imageB,{x:319,y:96,width:220,height:140});
+        doc.getPage(1).drawImage(imageA,{x:56,y:96,width:260,height:150});
+        doc.getPage(1).drawImage(imageB,{x:340,y:110,width:180,height:120});
+        for(var i=0;i<3;i++)
+          doc.getPage(i).drawImage(logo,{x:505,y:842-74,width:42,height:42});
+        var fusedPage=doc.addPage([595,842]);
+        fusedPage.drawImage(fused,{x:0,y:0,width:595,height:842});
+        return doc.save();
+      });
     });
   }).then(function(bytes){loadPdf(bytes,"範例文件.pdf")})
   .catch(function(e){console.error(e);toast("範例文件產生失敗，請再試一次。")});
@@ -971,6 +1181,7 @@ function refreshSidePanel(){
   else if(state.tab==="bookmarks") renderBookmarks();
   else if(state.tab==="form") renderFormPanel();
   else if(state.tab==="annos") renderAnnoList();
+  else if(state.tab==="images") renderImagePanel();
   else renderSearchList();
 }
 function openPanel(t){
@@ -1058,8 +1269,19 @@ document.addEventListener("keydown",function(e){
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();if(state.pdf)$("saveBtn").click();return}
   var tag=(e.target.tagName||"").toLowerCase();
   if(tag==="input"||tag==="textarea"||tag==="select")return;
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();$("undoBtn").click()}
-  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();$("redoBtn").click()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){
+    e.preventDefault();
+    if(state.tool==="imageEdit"&&state.imageUndoStack.length)undoImageOperation();
+    else $("undoBtn").click();
+  }
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){
+    e.preventDefault();
+    if(state.tool==="imageEdit"&&state.imageRedoStack.length)redoImageOperation();
+    else $("redoBtn").click();
+  }
+  else if((e.key==="Delete"||e.key==="Backspace")&&state.tool==="imageEdit"&&state.selectedImageId){
+    e.preventDefault(); requestDeleteSelectedImage();
+  }
   else if((e.key==="Delete"||e.key==="Backspace")&&state.selectedId){e.preventDefault();deleteSelected()}
 });
 function bbox(a){
@@ -1118,6 +1340,19 @@ function renderAnnotations(n){
   state.annotations.filter(function(a){return a.page===n}).forEach(function(a){
     g.appendChild(drawAnno(a));
   });
+  drawImageEditOverlay(g,n);
+  if(state.pendingCutout&&state.pendingCutout.page===n){
+    var pc=state.pendingCutout.rect;
+    g.appendChild(el("rect",{x:pc.x,y:pc.y,width:pc.w,height:pc.h,
+      fill:"rgba(224,49,49,0.10)",stroke:"#e03131","stroke-width":2,
+      "stroke-dasharray":"7 5","pointer-events":"none"}));
+    var pcLabel=el("text",{x:pc.x+6,y:Math.max(16,pc.y-7),"font-size":13,
+      "font-weight":800,fill:"#ffffff",stroke:"rgba(23,32,43,0.75)",
+      "stroke-width":3,"paint-order":"stroke","pointer-events":"none",
+      "font-family":"'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"});
+    pcLabel.textContent="擷取範圍";
+    g.appendChild(pcLabel);
+  }
   var sel=getSelected();
   if(sel&&sel.page===n){
     var b=bbox(sel);
@@ -1194,6 +1429,43 @@ function attachPointer(n,svg){
     var pt=toPageCoords(n,svg,ev);
     var annoEl=ev.target.closest?ev.target.closest(".anno"):null;
 
+    if(state.tool==="imageEdit"){
+      var resizeEl=ev.target.closest?ev.target.closest(".img-resize"):null;
+      var hitEl=ev.target.closest?ev.target.closest(".img-hit"):null;
+      if(resizeEl&&getSelectedImage()&&getSelectedImage().editable){
+        var rItem=getSelectedImage();
+        var rBbox=imageBboxWithPending(rItem);
+        drag={mode:"imageResize",id:rItem.id,start:pt,
+          anchor:{x:rBbox.x,y:rBbox.y},
+          origMatrix:(pendingImageMatrix(rItem)||matIdentity()).slice(),
+          origBbox:rBbox};
+        svg.setPointerCapture(ev.pointerId);
+        ev.preventDefault();
+        return;
+      }
+      if(hitEl){
+        var hitId=hitEl.dataset.imgId;
+        if(hitId!==state.selectedImageId&&state.pendingImageEdit){
+          toast("已有未套用的圖片移動／縮放，請先按「套用」或「取消」，再選其他圖片。");
+          return;
+        }
+        selectImage(hitId);
+        var hitItem=getSelectedImage();
+        if(hitItem&&hitItem.editable){
+          drag={mode:"imageMove",id:hitId,start:pt,
+            origMatrix:(pendingImageMatrix(hitItem)||matIdentity()).slice(),
+            origBbox:imageBboxWithPending(hitItem),moved:false};
+          svg.setPointerCapture(ev.pointerId);
+        }
+        ev.preventDefault();
+        return;
+      }
+      if(state.pendingImageEdit)
+        toast("已有未套用的圖片移動／縮放，請先按「套用」或「取消」。");
+      else selectImage(null);
+      return;
+    }
+
     if(state.tool==="select"){
       if(annoEl){
         var id=+annoEl.dataset.id;
@@ -1255,6 +1527,35 @@ function attachPointer(n,svg){
   svg.addEventListener("pointermove",function(ev){
     if(!drag)return;
     var pt=toPageCoords(n,svg,ev);
+    if(drag.mode==="imageMove"){
+      var mItem=getSelectedImage();
+      if(!mItem||mItem.id!==drag.id)return;
+      var pageSize=state.pageSizes[n]||{w:595,h:842};
+      var dx=pt.x-drag.start.x, dy=pt.y-drag.start.y;
+      dx=Math.max(-drag.origBbox.x-drag.origBbox.w*0.8,
+        Math.min(pageSize.w-drag.origBbox.w*0.2-drag.origBbox.x,dx));
+      dy=Math.max(-drag.origBbox.y-drag.origBbox.h*0.8,
+        Math.min(pageSize.h-drag.origBbox.h*0.2-drag.origBbox.y,dy));
+      if(Math.hypot(dx,dy)>0.5)drag.moved=true;
+      setPendingImageMatrix(mItem,
+        matCompose(matTranslate(dx,dy),drag.origMatrix));
+      return;
+    }
+    if(drag.mode==="imageResize"){
+      var sItem=getSelectedImage();
+      if(!sItem||sItem.id!==drag.id)return;
+      var denomX=Math.max(1,drag.start.x-drag.anchor.x);
+      var denomY=Math.max(1,drag.start.y-drag.anchor.y);
+      var sx=(pt.x-drag.anchor.x)/denomX;
+      var sy=(pt.y-drag.anchor.y)/denomY;
+      if(ev.shiftKey){var uniform=Math.max(sx,sy);sx=uniform;sy=uniform}
+      sx=Math.max(6/Math.max(1,drag.origBbox.w),Math.min(12,sx));
+      sy=Math.max(6/Math.max(1,drag.origBbox.h),Math.min(12,sy));
+      var extra=matCompose(matTranslate(drag.anchor.x,drag.anchor.y),
+        matCompose(matScale(sx,sy),matTranslate(-drag.anchor.x,-drag.anchor.y)));
+      setPendingImageMatrix(sItem,matCompose(extra,drag.origMatrix));
+      return;
+    }
     if(drag.mode==="move"){
       var a=state.annotations.filter(function(x){return x.id===drag.id})[0];
       if(!a)return;
@@ -1279,8 +1580,22 @@ function attachPointer(n,svg){
   function finish(ev){
     if(!drag)return;
     var d=drag; drag=null;
+    if(d.mode==="imageMove"||d.mode==="imageResize"){
+      if(state.tab==="images")renderImagePanel();
+      updateImageControls();
+      return;
+    }
     if(d.mode==="move"){renderAnnoList();return}
     var pt=d.current||d.start;
+    if(state.tool==="cutout"){
+      renderAnnotations(n);
+      var ux=Math.min(d.start.x,pt.x),uy=Math.min(d.start.y,pt.y);
+      var uw=Math.abs(pt.x-d.start.x),uh=Math.abs(pt.y-d.start.y);
+      var rect=clampCutoutRect(n,{x:ux,y:uy,w:uw,h:uh});
+      if(rect&&rect.w>8&&rect.h>8)openCutoutModal(n,rect);
+      else toast("框選範圍太小，請拖曳框住要擷取移動的圖片。");
+      return;
+    }
     if(state.tool==="crop"){
       renderAnnotations(n);
       var cx=Math.min(d.start.x,pt.x),cy=Math.min(d.start.y,pt.y);
@@ -1303,7 +1618,13 @@ function attachPointer(n,svg){
     renderAnnotations(n); renderAnnoList(); updateStatus();
   }
   svg.addEventListener("pointerup",finish);
-  svg.addEventListener("pointercancel",function(){drag=null;renderAnnotations(n)});
+  svg.addEventListener("pointercancel",function(){
+    if(drag&&(drag.mode==="imageMove"||drag.mode==="imageResize")){
+      var cItem=getSelectedImage();
+      if(cItem)setPendingImageMatrix(cItem,drag.origMatrix);
+    }
+    drag=null;renderAnnotations(n);
+  });
 
   svg.addEventListener("dblclick",function(ev){
     var annoEl=ev.target.closest?ev.target.closest(".anno"):null;
@@ -1317,6 +1638,7 @@ function makeShape(n,start,pt,points,preview){
   var base={id:preview?-1:0,page:n,color:state.color,width:state.width};
   var x=Math.min(start.x,pt.x),y=Math.min(start.y,pt.y),w=Math.abs(pt.x-start.x),h=Math.abs(pt.y-start.y);
   if(state.tool==="crop")return Object.assign(base,{type:"rect",x:x,y:y,w:w,h:h,color:"#0e7c86",width:1.6});
+  if(state.tool==="cutout")return Object.assign(base,{type:"rect",x:x,y:y,w:w,h:h,color:"#e03131",width:1.8});
   if(state.tool==="highlight")return Object.assign(base,{type:"highlight",x:x,y:y,w:w,h:Math.max(h,10)});
   if(state.tool==="rect")return Object.assign(base,{type:"rect",x:x,y:y,w:w,h:h});
   if(state.tool==="ellipse")return Object.assign(base,{type:"ellipse",x:x,y:y,w:w,h:h});
@@ -1442,7 +1764,7 @@ function renderAnnoList(){
 }
 function updateStatus(){
   $("statusDoc").innerHTML=state.pdf?("<b>"+esc(state.fileName)+"</b>・第 "+state.currentPage+" / "+state.numPages+" 頁"):"尚未開啟文件";
-  $("statusAnno").textContent="批註 "+state.annotations.length+" 個・書籤 "+state.bookmarks.length+" 個"+(state.formFields.length?"・表單欄位 "+state.formFields.length+" 個":"");
+  $("statusAnno").textContent="批註 "+state.annotations.length+" 個・書籤 "+state.bookmarks.length+" 個"+(state.formFields.length?"・表單欄位 "+state.formFields.length+" 個":"")+(state.imageItems.length?"・原圖 "+state.imageItems.length+" 張":"")+(state.imageEditCount?"・圖片操作 "+state.imageEditCount+" 次":"");
 }
 
 /* ---------------- search ---------------- */
@@ -1506,6 +1828,1661 @@ function renderSearchList(){
   });
 }
 
+
+/* ================= 原 PDF 圖片刪除／移動（測試版） =================
+   作法：解析每頁內容串流（content stream）中的圖片繪製指令。
+   - 刪除：直接移除該次 "/名稱 Do"（或內嵌圖片 BI…EI）指令，是真正從頁面內容移除，
+     不是蓋白框；若圖片物件已無任何參照，再一併移除資源項目與物件本身。
+   - 移動／縮放：在原指令位置改寫為 "q 矩陣 cm 原指令 Q"，保留原圖片物件、
+     畫質、透明遮罩與前後圖層順序，不重新壓縮圖片。
+   - 表單 XObject 內的圖片：表單只被繪製一次時可編輯；共用表單（浮水印等）
+     編輯會影響多處，標示不支援。向量圖形、圖樣（pattern）、註解外觀內的圖片不在範圍。 */
+var MAX_IMAGE_ITEMS=2000, MAX_IMAGE_STREAM_BYTES=64*1024*1024, MAX_IMAGE_TOTAL_STREAM_BYTES=256*1024*1024;
+
+function matIdentity(){return [1,0,0,1,0,0]}
+function matCompose(outer,inner){ /* 先套用 inner，再套用 outer */
+  return [
+    outer[0]*inner[0]+outer[2]*inner[1],
+    outer[1]*inner[0]+outer[3]*inner[1],
+    outer[0]*inner[2]+outer[2]*inner[3],
+    outer[1]*inner[2]+outer[3]*inner[3],
+    outer[0]*inner[4]+outer[2]*inner[5]+outer[4],
+    outer[1]*inner[4]+outer[3]*inner[5]+outer[5]
+  ];
+}
+function matApply(m,x,y){return {x:m[0]*x+m[2]*y+m[4],y:m[1]*x+m[3]*y+m[5]}}
+function matInvert(m){
+  var det=m[0]*m[3]-m[1]*m[2];
+  if(!isFinite(det)||Math.abs(det)<1e-12)return null;
+  return [m[3]/det,-m[1]/det,-m[2]/det,m[0]/det,
+    (m[2]*m[5]-m[3]*m[4])/det,(m[1]*m[4]-m[0]*m[5])/det];
+}
+function matTranslate(dx,dy){return [1,0,0,1,dx,dy]}
+function matScale(sx,sy){return [sx,0,0,sy,0,0]}
+function fmtPdfNum(n){
+  if(!isFinite(n))n=0;
+  if(Math.abs(n)<0.0000005)n=0;
+  return String(Math.round(n*1000000)/1000000);
+}
+function bytesToLatin1(bytes){
+  var out="";
+  for(var i=0;i<bytes.length;i+=8192)
+    out+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return out;
+}
+function latin1ToBytes(str){
+  var b=new Uint8Array(str.length);
+  for(var i=0;i<str.length;i++)b[i]=str.charCodeAt(i)&255;
+  return b;
+}
+function pdfObjName(obj){
+  if(obj==null)return "";
+  if(obj instanceof PDFLib.PDFName)return obj.decodeText();
+  if(obj instanceof PDFLib.PDFArray){
+    var arr=obj.asArray();
+    return arr.length?pdfObjName(arr[0]):"";
+  }
+  return String(obj).replace(/^\//,"");
+}
+function pdfObjNameList(obj){
+  if(obj instanceof PDFLib.PDFArray)
+    return obj.asArray().map(pdfObjName).filter(Boolean).join("、");
+  return pdfObjName(obj);
+}
+function dictLookup(dict,name){
+  try{return dict?dict.lookup(PDFLib.PDFName.of(name)):undefined}catch(e){return undefined}
+}
+function dictGet(dict,name){
+  try{return dict?dict.get(PDFLib.PDFName.of(name)):undefined}catch(e){return undefined}
+}
+function pdfNumberValue(obj){
+  if(obj instanceof PDFLib.PDFNumber)return obj.asNumber();
+  if(typeof obj==="number")return obj;
+  return null;
+}
+function refTagOf(ref){return ref?ref.toString():null}
+function findRefByTag(doc,tag){
+  var found=null;
+  doc.context.enumerateIndirectObjects().forEach(function(pair){
+    if(pair[0].toString()===tag)found=pair[0];
+  });
+  return found;
+}
+function collectPdfRefs(obj,seen,out){
+  if(!obj||typeof obj!=="object")return;
+  if(obj instanceof PDFLib.PDFRef){out.push(obj.toString());return}
+  if(seen.indexOf(obj)>=0)return;
+  seen.push(obj);
+  if(obj instanceof PDFLib.PDFDict){
+    obj.entries().forEach(function(pair){collectPdfRefs(pair[1],seen,out)});
+  }else if(obj instanceof PDFLib.PDFArray){
+    obj.asArray().forEach(function(v){collectPdfRefs(v,seen,out)});
+  }else if(obj.dict){
+    collectPdfRefs(obj.dict,seen,out);
+  }
+}
+function countPdfRefReferences(doc,tag,excludeObjectTag){
+  var count=0;
+  doc.context.enumerateIndirectObjects().forEach(function(pair){
+    if(excludeObjectTag&&pair[0].toString()===excludeObjectTag)return;
+    var refs=[]; collectPdfRefs(pair[1],[],refs);
+    refs.forEach(function(r){if(r===tag)count++});
+  });
+  var trailer=doc.context.trailerInfo||{};
+  [trailer.Root,trailer.Info,trailer.Encrypt].forEach(function(r){
+    if(r&&r.toString()===tag)count++;
+  });
+  return count;
+}
+function purgeUnreferencedPdfObject(doc,tag,visited){
+  if(!tag||visited[tag])return;
+  visited[tag]=1;
+  if(countPdfRefReferences(doc,tag,tag)>0)return;
+  var ref=findRefByTag(doc,tag);
+  if(!ref)return;
+  var obj=doc.context.lookup(ref);
+  var childTags=[];
+  if(obj&&obj.dict)collectPdfRefs(obj.dict,[],childTags);
+  doc.context.delete(ref);
+  childTags.forEach(function(child){purgeUnreferencedPdfObject(doc,child,visited)});
+}
+
+/* ---------- PDF 內容串流 tokenizer（保留位元組位置，供精確改寫） ---------- */
+function isPdfWhitespace(c){return c===0||c===9||c===10||c===12||c===13||c===32}
+function isPdfDelimiter(c){
+  return isPdfWhitespace(c)||"()<>[]{}/%".indexOf(String.fromCharCode(c))>=0;
+}
+function decodePdfNameRaw(raw){
+  return raw.replace(/#([0-9A-Fa-f]{2})/g,function(m,h){
+    return String.fromCharCode(parseInt(h,16));
+  });
+}
+function readContentToken(bytes,pos){
+  var len=bytes.length;
+  while(pos<len){
+    var c=bytes[pos];
+    if(isPdfWhitespace(c)){pos++;continue}
+    if(c===37){ /* % 註解 */
+      while(pos<len&&bytes[pos]!==10&&bytes[pos]!==13)pos++;
+      continue;
+    }
+    break;
+  }
+  if(pos>=len)return null;
+  var start=pos, ch=bytes[pos];
+  if(ch===47){ /* /Name */
+    pos++;
+    while(pos<len&&!isPdfDelimiter(bytes[pos]))pos++;
+    var rawName=bytesToLatin1(bytes.subarray(start,pos));
+    return {type:"name",value:decodePdfNameRaw(rawName.slice(1)),raw:rawName,start:start,end:pos};
+  }
+  if(ch===40){ /* (string) */
+    pos++; var depth=1;
+    while(pos<len&&depth>0){
+      var sc=bytes[pos++];
+      if(sc===92){pos++} /* 跳脫字元 */
+      else if(sc===40)depth++;
+      else if(sc===41)depth--;
+    }
+    if(depth>0)throw new Error("內容串流字串未結束");
+    return {type:"string",value:"",raw:"",start:start,end:pos};
+  }
+  if(ch===60){
+    if(bytes[pos+1]===60)return {type:"dictStart",value:"<<",raw:"<<",start:start,end:start+2};
+    pos++;
+    while(pos<len&&bytes[pos]!==62)pos++;
+    if(pos>=len)throw new Error("內容串流 hex 字串未結束");
+    pos++;
+    return {type:"hexstring",value:"",raw:"",start:start,end:pos};
+  }
+  if(ch===62){
+    if(bytes[pos+1]===62)return {type:"dictEnd",value:">>",raw:">>",start:start,end:start+2};
+    return {type:"keyword",value:">",raw:">",start:start,end:start+1};
+  }
+  if(ch===91||ch===93||ch===123||ch===125){
+    var sym=String.fromCharCode(ch);
+    return {type:ch===91?"arrayStart":ch===93?"arrayEnd":"keyword",
+      value:sym,raw:sym,start:start,end:start+1};
+  }
+  while(pos<len&&!isPdfDelimiter(bytes[pos]))pos++;
+  var raw=bytesToLatin1(bytes.subarray(start,pos));
+  var isNum=/^[+-]?(\d+\.?\d*|\.\d+)$/.test(raw);
+  return {type:isNum?"number":"keyword",value:isNum?parseFloat(raw):raw,
+    raw:raw,start:start,end:pos};
+}
+function inlineEntry(entries,shortName,longName){
+  return entries[shortName]||entries[longName]||null;
+}
+function inlineNumber(entries,shortName,longName){
+  var tok=inlineEntry(entries,shortName,longName);
+  return tok&&tok.type==="number"?tok.value:null;
+}
+function inlineNameValue(tok){
+  if(!tok)return "";
+  if(tok.type==="name")return tok.value;
+  if(tok.type==="array"&&tok.values.length)return tok.values[0];
+  return "";
+}
+function parseInlineImageToken(bytes,biToken){
+  var pos=biToken.end, entries={}, guard=0;
+  while(true){
+    if(++guard>64)throw new Error("內嵌圖片字典過長");
+    var keyTok=readContentToken(bytes,pos);
+    if(!keyTok)throw new Error("內嵌圖片未結束");
+    if(keyTok.type==="keyword"&&keyTok.value==="ID"){
+      var dataStart=keyTok.end;
+      if(bytes[dataStart]===13&&bytes[dataStart+1]===10)dataStart+=2;
+      else if(isPdfWhitespace(bytes[dataStart]))dataStart+=1;
+      else throw new Error("內嵌圖片 ID 後缺少空白分隔");
+      var width=inlineNumber(entries,"W","Width");
+      var height=inlineNumber(entries,"H","Height");
+      var bpc=inlineNumber(entries,"BPC","BitsPerComponent");
+      var isMaskTok=inlineEntry(entries,"IM","ImageMask");
+      var isMask=!!(isMaskTok&&isMaskTok.value==="true");
+      var csName=inlineNameValue(inlineEntry(entries,"CS","ColorSpace"));
+      var components=isMask?1:({G:1,DeviceGray:1,RGB:3,DeviceRGB:3,
+        CMYK:4,DeviceCMYK:4,I:1,Indexed:1}[csName]||null);
+      var hasFilter=!!inlineEntry(entries,"F","Filter");
+      var expected=null;
+      if(!hasFilter&&width&&height&&components){
+        var bits=bpc||(isMask?1:null);
+        if(bits)expected=Math.ceil(width*components*bits/8)*height;
+      }
+      function eiAt(dataEnd){
+        return isPdfWhitespace(bytes[dataEnd])&&bytes[dataEnd+1]===69&&
+          bytes[dataEnd+2]===73&&
+          (dataEnd+3>=bytes.length||isPdfDelimiter(bytes[dataEnd+3]));
+      }
+      var dataEnd=-1, exact=false;
+      if(expected!=null&&dataStart+expected<bytes.length&&eiAt(dataStart+expected)){
+        dataEnd=dataStart+expected; exact=true;
+      }else{
+        for(var i=dataStart;i+2<bytes.length;i++){
+          if(eiAt(i)){dataEnd=i;break}
+        }
+      }
+      if(dataEnd<0)throw new Error("找不到內嵌圖片結尾 EI");
+      return {type:"inlineImage",value:"INLINE_IMAGE",raw:"",start:biToken.start,
+        end:dataEnd+3,dict:entries,dataStart:dataStart,dataEnd:dataEnd,exact:exact};
+    }
+    if(keyTok.type!=="name")throw new Error("內嵌圖片字典格式異常");
+    var valTok=readContentToken(bytes,keyTok.end);
+    if(!valTok)throw new Error("內嵌圖片字典未結束");
+    if(valTok.type==="arrayStart"){
+      var values=[], depth=1, p=valTok.end;
+      while(depth>0){
+        var inner=readContentToken(bytes,p);
+        if(!inner)throw new Error("內嵌圖片陣列未結束");
+        if(inner.type==="arrayStart")depth++;
+        else if(inner.type==="arrayEnd")depth--;
+        else if(depth===1)values.push(inner.value);
+        p=inner.end;
+      }
+      entries[keyTok.value]={type:"array",values:values,start:valTok.start,end:p};
+      pos=p;
+    }else{
+      entries[keyTok.value]=valTok;
+      pos=valTok.end;
+    }
+  }
+}
+function tokenizeContentStream(bytes){
+  var tokens=[], pos=0;
+  while(pos<bytes.length){
+    var tok=readContentToken(bytes,pos);
+    if(!tok)break;
+    if(tok.type==="keyword"&&tok.value==="BI")
+      tok=parseInlineImageToken(bytes,tok);
+    tokens.push(tok);
+    pos=tok.end;
+  }
+  return tokens;
+}
+
+/* ---------- 圖片掃描 ---------- */
+function contentStreamInfos(doc,page){
+  /* 注意：page.node.Contents() 會 lookup，單一串流時回傳串流本身而非參照；
+     必須讀原始字典項目，才能拿到參照並原地寫回，避免舊串流殘留成孤兒物件。 */
+  var rawContents=dictGet(page.node,"Contents");
+  var infos=[];
+  if(rawContents instanceof PDFLib.PDFArray){
+    for(var i=0;i<rawContents.size();i++){
+      var raw=rawContents.get(i);
+      infos.push({index:i,ref:raw instanceof PDFLib.PDFRef?raw:null,
+        stream:rawContents.lookup(i)});
+    }
+  }else if(rawContents instanceof PDFLib.PDFRef){
+    infos.push({index:0,ref:rawContents,stream:doc.context.lookup(rawContents)});
+  }else if(rawContents){
+    infos.push({index:0,ref:null,stream:doc.context.lookup(rawContents)});
+  }
+  return infos;
+}
+function decodeContentStreamBytes(stream){
+  if(!stream)throw new Error("內容串流不存在");
+  var bytes;
+  if(stream instanceof PDFLib.PDFRawStream)
+    bytes=PDFLib.decodePDFRawStream(stream).decode();
+  else if(stream instanceof PDFLib.PDFContentStream)
+    bytes=stream.getUnencodedContents();
+  else if(stream.getContents)
+    bytes=stream.getContents();
+  else throw new Error("不支援的內容串流型別");
+  if(bytes.length>MAX_IMAGE_STREAM_BYTES)
+    throw new Error("單一內容串流解碼後超過 64 MB，略過圖片掃描");
+  return bytes;
+}
+function resourcesDictOf(doc,owner,fallback){
+  var res=null;
+  if(owner&&owner.node){ /* PDFPage */
+    try{res=owner.node.Resources()}catch(e){}
+    if(!res&&owner.node.getInheritableAttribute){
+      try{res=owner.node.getInheritableAttribute(PDFLib.PDFName.of("Resources"))}catch(e){}
+    }
+    res=doc.context.lookup(res);
+  }else if(owner){ /* 表單字典 */
+    res=doc.context.lookup(dictLookup(owner,"Resources"));
+  }
+  return res||fallback||null;
+}
+function xobjectDictOf(doc,resources){
+  if(!resources)return null;
+  var xo=doc.context.lookup(dictLookup(resources,"XObject"));
+  return xo instanceof PDFLib.PDFDict?xo:null;
+}
+function xobjectEntryByName(xo,name){
+  var found=null;
+  if(!xo)return null;
+  xo.entries().forEach(function(pair){
+    if(pair[0].decodeText()===name)found={key:pair[0],value:pair[1]};
+  });
+  return found;
+}
+
+function scanPdfImages(bytes){
+  return PDFLib.PDFDocument.load(bytes.slice()).then(function(doc){
+    var items=[], errors=[], formCounts={}, pageStreamUse={};
+    var truncated=false, totalStreamBytes=0, formInstances=0;
+    var pages=doc.getPages();
+
+    function addError(pageNum,message){
+      if(errors.length<20)errors.push({page:pageNum,message:message});
+    }
+    function makeItem(fields){
+      if(items.length>=MAX_IMAGE_ITEMS){truncated=true;return null}
+      var crop=fields.crop;
+      var corners=[[0,0],[1,0],[1,1],[0,1]].map(function(pt){
+        var p=matApply(fields.matrixPdf,pt[0],pt[1]);
+        return {x:p.x-crop.x,y:(crop.y+crop.height)-p.y};
+      });
+      var xs=corners.map(function(p){return p.x}), ys=corners.map(function(p){return p.y});
+      var bbox={x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),
+        w:Math.max.apply(null,xs)-Math.min.apply(null,xs),
+        h:Math.max.apply(null,ys)-Math.min.apply(null,ys)};
+      var item=Object.assign({},fields,{
+        id:"p"+fields.page+"-"+fields.ordinal,
+        corners:corners,bbox:bbox,
+        pageWidth:crop.width,pageHeight:crop.height,
+        editable:true,reason:"",warnings:[],thumb:""
+      });
+      delete item.crop;
+      if(Math.abs(item.matrixPdf[0]*item.matrixPdf[3]-
+          item.matrixPdf[1]*item.matrixPdf[2])<1e-9){
+        item.editable=false; item.reason="圖片變換矩陣無法反算（尺寸為零或異常）";
+      }
+      if(bbox.w>=crop.width*0.92&&bbox.h>=crop.height*0.92)
+        item.warnings.push("疑似整頁掃描圖或整頁背景：刪除後這一頁可能變成空白，文字若在圖片裡也會一起消失。若只想移動其中一張圖，請改用「框選擷取」框住該範圍切出來移動。");
+      else if(bbox.w*bbox.h>=crop.width*crop.height*0.6)
+        item.warnings.push("佔頁面大半面積，可能是背景圖，刪除前請確認。");
+      if(item.hasSMask)item.warnings.push("含透明遮罩（SMask），移動時會一併保留。");
+      if(item.imageMask)item.warnings.push("這是圖片遮罩（ImageMask），顏色由繪製時的填色決定。");
+      if(item.kind==="inline"&&!item.inlineExact)
+        item.warnings.push("內嵌圖片以 EI 結尾標記判定邊界；若原檔資料異常，套用前會再驗證，失敗不會更動文件。");
+      items.push(item);
+      return item;
+    }
+
+    function parseStream(owner,streamInfo,resources,baseMatrix,pageNum,crop,depth,formStack,ordinalRef){
+      var data;
+      try{
+        data=decodeContentStreamBytes(streamInfo.stream);
+        totalStreamBytes+=data.length;
+        if(totalStreamBytes>MAX_IMAGE_TOTAL_STREAM_BYTES)
+          throw new Error("內容串流總量超過掃描上限，後續頁面略過圖片掃描");
+      }catch(e){
+        addError(pageNum,"第 "+pageNum+" 頁內容串流無法解碼："+(e.message||e));
+        return;
+      }
+      var tokens;
+      try{tokens=tokenizeContentStream(data)}
+      catch(e){
+        addError(pageNum,"第 "+pageNum+" 頁內容串流解析失敗："+(e.message||e));
+        return;
+      }
+      var ctm=matIdentity(), stack=[], operands=[];
+      tokens.forEach(function(tok){
+        if(tok.type==="inlineImage"){
+          ordinalRef.n++;
+          makeItem({
+            page:pageNum,ordinal:ordinalRef.n,kind:"inline",
+            ownerType:owner.type,ownerRefTag:owner.refTag||null,
+            streamIndex:streamInfo.index,streamRefTag:refTagOf(streamInfo.ref),
+            tokenStart:tok.start,tokenEnd:tok.end,rawName:"",resourceName:"",
+            refTag:null,formAncestors:formStack.slice(),
+            baseMatrix:baseMatrix.slice(),localCtm:ctm.slice(),
+            matrixPdf:matCompose(baseMatrix,ctm),crop:crop,
+            pixelWidth:inlineNumber(tok.dict,"W","Width"),
+            pixelHeight:inlineNumber(tok.dict,"H","Height"),
+            bitsPerComponent:inlineNumber(tok.dict,"BPC","BitsPerComponent"),
+            colorSpace:inlineNameValue(inlineEntry(tok.dict,"CS","ColorSpace")),
+            filter:inlineNameValue(inlineEntry(tok.dict,"F","Filter")),
+            imageMask:!!(inlineEntry(tok.dict,"IM","ImageMask")&&
+              inlineEntry(tok.dict,"IM","ImageMask").value==="true"),
+            hasSMask:false,inlineExact:tok.exact
+          });
+          operands=[];
+          return;
+        }
+        if(tok.type!=="keyword"||tok.value==="true"||tok.value==="false"||tok.value==="null"){
+          operands.push(tok);
+          return;
+        }
+        var op=tok.value;
+        if(op==="q"){
+          stack.push(ctm.slice());
+        }else if(op==="Q"){
+          ctm=stack.pop()||matIdentity();
+        }else if(op==="cm"){
+          var nums=operands.filter(function(o){return o.type==="number"})
+            .slice(-6).map(function(o){return o.value});
+          if(nums.length===6)ctm=matCompose(ctm,nums);
+        }else if(op==="Do"){
+          var nameToks=operands.filter(function(o){return o.type==="name"});
+          var nameTok=nameToks[nameToks.length-1];
+          if(nameTok)handleDo(nameTok,tok);
+        }
+        operands=[];
+      });
+
+      function handleDo(nameTok,doTok){
+        var xo=xobjectDictOf(doc,resources);
+        var entry=xobjectEntryByName(xo,nameTok.value);
+        if(!entry)return;
+        var obj=doc.context.lookup(entry.value);
+        if(!obj||!obj.dict)return;
+        var subtype=pdfObjName(dictLookup(obj.dict,"Subtype"));
+        if(subtype==="Image"){
+          ordinalRef.n++;
+          makeItem({
+            page:pageNum,ordinal:ordinalRef.n,kind:"xobject",
+            ownerType:owner.type,ownerRefTag:owner.refTag||null,
+            streamIndex:streamInfo.index,streamRefTag:refTagOf(streamInfo.ref),
+            tokenStart:nameTok.start,tokenEnd:doTok.end,
+            rawName:nameTok.raw,resourceName:nameTok.value,
+            refTag:entry.value instanceof PDFLib.PDFRef?entry.value.toString():null,
+            formAncestors:formStack.slice(),
+            baseMatrix:baseMatrix.slice(),localCtm:ctm.slice(),
+            matrixPdf:matCompose(baseMatrix,ctm),crop:crop,
+            pixelWidth:pdfNumberValue(dictLookup(obj.dict,"Width")),
+            pixelHeight:pdfNumberValue(dictLookup(obj.dict,"Height")),
+            bitsPerComponent:pdfNumberValue(dictLookup(obj.dict,"BitsPerComponent")),
+            colorSpace:pdfObjName(dictLookup(obj.dict,"ColorSpace")),
+            filter:pdfObjNameList(dictLookup(obj.dict,"Filter")),
+            imageMask:!!dictLookup(obj.dict,"ImageMask")&&
+              String(dictLookup(obj.dict,"ImageMask"))==="true",
+            hasSMask:!!dictLookup(obj.dict,"SMask"),
+            inlineExact:true
+          });
+        }else if(subtype==="Form"){
+          var tag=entry.value instanceof PDFLib.PDFRef?entry.value.toString():null;
+          if(tag)formCounts[tag]=(formCounts[tag]||0)+1;
+          formInstances++;
+          if(depth>=5||(tag&&formStack.indexOf(tag)>=0)||formInstances>1000){
+            addError(pageNum,"第 "+pageNum+" 頁有巢狀過深、循環或過多的表單 XObject，內部圖片未完整掃描。");
+            return;
+          }
+          var matrixArr=dictLookup(obj.dict,"Matrix");
+          var formMatrix=matIdentity();
+          if(matrixArr instanceof PDFLib.PDFArray&&matrixArr.size()===6){
+            var vals=matrixArr.asArray().map(pdfNumberValue);
+            if(vals.every(function(v){return v!=null}))formMatrix=vals;
+          }
+          var formResources=resourcesDictOf(doc,obj.dict,resources);
+          parseStream(
+            {type:"form",refTag:tag},
+            {index:0,ref:entry.value instanceof PDFLib.PDFRef?entry.value:null,stream:obj},
+            formResources,
+            matCompose(baseMatrix,matCompose(ctm,formMatrix)),
+            pageNum,crop,depth+1,
+            tag?formStack.concat([tag]):formStack,
+            ordinalRef
+          );
+        }
+      }
+    }
+
+    function processPages(start){
+      var end=Math.min(pages.length,start+25);
+      for(var i=start;i<end;i++){
+        var page=pages[i], pageNum=i+1;
+        var crop;
+        try{crop=page.getCropBox()}
+        catch(e){crop={x:0,y:0,width:page.getWidth(),height:page.getHeight()}}
+        var resources=resourcesDictOf(doc,page,null);
+        var infos=contentStreamInfos(doc,page);
+        infos.forEach(function(info){
+          var tag=refTagOf(info.ref);
+          if(tag)pageStreamUse[tag]=(pageStreamUse[tag]||0)+1;
+        });
+        var ordinalRef={n:0};
+        infos.forEach(function(info){
+          parseStream({type:"page",refTag:null},info,resources,
+            matIdentity(),pageNum,crop,0,[],ordinalRef);
+        });
+      }
+      if(end<pages.length)
+        return new Promise(function(res){setTimeout(res,0)})
+          .then(function(){return processPages(end)});
+      return Promise.resolve();
+    }
+
+    return processPages(0).then(function(){
+      /* 後處理：共用表單／共用內容串流／重複圖片物件標示 */
+      var refPages={}, refCounts={};
+      items.forEach(function(item){
+        if(item.refTag){
+          refCounts[item.refTag]=(refCounts[item.refTag]||0)+1;
+          (refPages[item.refTag]=refPages[item.refTag]||{})[item.page]=1;
+        }
+      });
+      items.forEach(function(item){
+        var sharedForm=item.formAncestors.some(function(tag){
+          return (formCounts[tag]||0)>1;
+        });
+        if(sharedForm&&item.editable){
+          item.editable=false;
+          item.reason="圖片位於多處共用的表單 XObject（常見於浮水印／頁首頁尾），編輯會同時影響其他頁，測試版不支援。";
+        }
+        if(item.ownerType==="page"&&item.streamRefTag&&
+           (pageStreamUse[item.streamRefTag]||0)>1&&item.editable){
+          item.editable=false;
+          item.reason="這一頁的內容串流與其他頁共用，編輯會同時影響其他頁，測試版不支援。";
+        }
+        if(item.refTag){
+          var distinctPages=Object.keys(refPages[item.refTag]||{}).length;
+          if(distinctPages>=3||refCounts[item.refTag]>=4)
+            item.warnings.push("同一圖片物件在文件中重複出現 "+refCounts[item.refTag]+
+              " 次（"+distinctPages+" 頁）；這裡只處理目前選取的這一次出現，其他處不受影響。");
+        }
+        if(item.ownerType==="form"&&item.editable)
+          item.warnings.push("圖片位於表單 XObject 內（該表單只繪製一次），可直接編輯。");
+      });
+      return {items:items,errors:errors,truncated:truncated,numPages:pages.length};
+    });
+  });
+}
+
+var imageScanSeq=0;
+function scanImages(){
+  if(!state.pdf||!state.bytes)return Promise.resolve([]);
+  var seq=++imageScanSeq;
+  state.imageScanning=true; state.imageError="";
+  if(state.tab==="images")renderImagePanel();
+  return scanPdfImages(state.bytes).then(function(res){
+    if(seq!==imageScanSeq)return res.items;
+    state.imageItems=res.items;
+    state.imageErrors=res.errors;
+    state.imageTruncated=res.truncated;
+    state.imageScanning=false;
+    if(state.selectedImageId&&!getSelectedImage()){
+      state.selectedImageId=null; state.pendingImageEdit=null;
+    }
+    $("imageCount").textContent=res.items.length?"("+res.items.length+")":"";
+    if(state.tool==="imageEdit")
+      for(var n=1;n<=state.numPages;n++)renderAnnotations(n);
+    if(state.tab==="images")renderImagePanel();
+    updateStatus(); updateImageControls();
+    return res.items;
+  }).catch(function(e){
+    if(seq!==imageScanSeq)return [];
+    console.error(e);
+    state.imageItems=[]; state.imageErrors=[]; state.imageScanning=false;
+    state.imageError="無法解析這份 PDF 的圖片物件（可能有加密或特殊格式）："+(e.message||e);
+    $("imageCount").textContent="";
+    if(state.tab==="images")renderImagePanel();
+    updateImageControls();
+    return [];
+  });
+}
+function getSelectedImage(){
+  return state.imageItems.filter(function(it){
+    return it.id===state.selectedImageId;
+  })[0]||null;
+}
+function pendingImageMatrix(item){
+  if(item&&state.pendingImageEdit&&state.pendingImageEdit.id===item.id)
+    return state.pendingImageEdit.matrix;
+  return null;
+}
+function imageBboxWithPending(item){
+  var m=pendingImageMatrix(item);
+  if(!m)return Object.assign({},item.bbox);
+  var pts=item.corners.map(function(p){return matApply(m,p.x,p.y)});
+  var xs=pts.map(function(p){return p.x}), ys=pts.map(function(p){return p.y});
+  return {x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),
+    w:Math.max.apply(null,xs)-Math.min.apply(null,xs),
+    h:Math.max.apply(null,ys)-Math.min.apply(null,ys)};
+}
+function scrollToImage(item){
+  var p=pageEls[item.page];
+  if(!p||!item)return;
+  var pending=pendingImageMatrix(item);
+  var pts=item.corners.map(function(c){
+    var q=pending?matApply(pending,c.x,c.y):c;
+    return pageToDisplay(item.page,q.x,q.y);
+  });
+  var minY=Math.min.apply(null,pts.map(function(q){return q.y}));
+  var top=p.wrap.offsetTop+minY*state.scale-110;
+  $("viewer").scrollTo({top:Math.max(0,top),behavior:"smooth"});
+}
+function selectImage(id,opts){
+  opts=opts||{};
+  if(id!==state.selectedImageId&&state.pendingImageEdit&&!opts.force){
+    toast("已有未套用的圖片移動／縮放，請先按「套用」或「取消」，再選其他圖片。");
+    return false;
+  }
+  var prev=getSelectedImage();
+  state.selectedImageId=id;
+  if(id){state.selectedId=null;updateUndoBtns()}
+  if(prev)renderAnnotations(prev.page);
+  var item=getSelectedImage();
+  if(item){
+    renderAnnotations(item.page);
+    if(opts.goto){
+      setCurrentPage(item.page);
+      renderPage(item.page);
+      scrollToImage(item);
+    }
+  }
+  if(state.tab==="images"&&!opts.skipPanel)renderImagePanel();
+  updateImageControls();
+  return true;
+}
+function setPendingImageMatrix(item,matrix){
+  var isIdentity=Math.abs(matrix[0]-1)<1e-9&&Math.abs(matrix[1])<1e-9&&
+    Math.abs(matrix[2])<1e-9&&Math.abs(matrix[3]-1)<1e-9&&
+    Math.abs(matrix[4])<0.01&&Math.abs(matrix[5])<0.01;
+  state.pendingImageEdit=isIdentity?null:{id:item.id,matrix:matrix.slice()};
+  renderAnnotations(item.page);
+  updateImageControls();
+}
+function cancelPendingImageEdit(){
+  var item=getSelectedImage();
+  state.pendingImageEdit=null;
+  if(item)renderAnnotations(item.page);
+  if(state.tab==="images")renderImagePanel();
+  updateImageControls();
+}
+function scalePendingImage(factor){
+  var item=getSelectedImage();
+  if(!item||!item.editable)return;
+  var bb=imageBboxWithPending(item);
+  var cx=bb.x+bb.w/2, cy=bb.y+bb.h/2;
+  var extra=matCompose(matTranslate(cx,cy),
+    matCompose(matScale(factor,factor),matTranslate(-cx,-cy)));
+  var cur=pendingImageMatrix(item)||matIdentity();
+  setPendingImageMatrix(item,matCompose(extra,cur));
+  if(state.tab==="images")renderImagePanel();
+}
+function setPendingImageFromBbox(x,y,w,h){
+  var item=getSelectedImage();
+  if(!item||!item.editable)return;
+  if(![x,y,w,h].every(isFinite)||w<4||h<4){
+    toast("位置與尺寸需為有效數字，寬高至少 4 pt。");
+    return;
+  }
+  var bb=imageBboxWithPending(item);
+  var extra=matCompose(matTranslate(x,y),
+    matCompose(matScale(w/bb.w,h/bb.h),matTranslate(-bb.x,-bb.y)));
+  var cur=pendingImageMatrix(item)||matIdentity();
+  setPendingImageMatrix(item,matCompose(extra,cur));
+}
+
+/* ---------- 頁面上的圖片框選 ---------- */
+function drawImageEditOverlay(g,n){
+  if(state.tool!=="imageEdit")return;
+  state.imageItems.filter(function(it){return it.page===n}).forEach(function(item){
+    var selected=item.id===state.selectedImageId;
+    var pending=selected?pendingImageMatrix(item):null;
+    if(pending){
+      g.appendChild(el("polygon",{
+        points:item.corners.map(function(p){return p.x+","+p.y}).join(" "),
+        fill:"none",stroke:"#98a2b3","stroke-width":1.4,
+        "stroke-dasharray":"4 4","pointer-events":"none"
+      }));
+    }
+    var corners=item.corners.map(function(p){
+      return pending?matApply(pending,p.x,p.y):p;
+    });
+    g.appendChild(el("polygon",{
+      points:corners.map(function(p){return p.x+","+p.y}).join(" "),
+      "class":"img-hit","data-img-id":item.id,
+      fill:selected?"rgba(224,49,49,0.16)":"rgba(14,124,134,0.10)",
+      stroke:selected?"#e03131":(item.editable?"#0e7c86":"#98a2b3"),
+      "stroke-width":selected?2.4:1.6,
+      "stroke-dasharray":selected?"none":"6 4"
+    }));
+    var bb=imageBboxWithPending(item);
+    var label=el("text",{
+      x:bb.x+5,y:bb.y+16,"font-size":13,"font-weight":800,
+      fill:"#ffffff",stroke:"rgba(23,32,43,0.75)","stroke-width":3,
+      "paint-order":"stroke","pointer-events":"none",
+      "font-family":"'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif"
+    });
+    label.textContent=String(item.ordinal)+(item.editable?"":"（不支援）");
+    g.appendChild(label);
+    if(selected&&item.editable){
+      g.appendChild(el("circle",{
+        cx:bb.x+bb.w,cy:bb.y+bb.h,r:Math.max(6,8/state.scale),
+        "class":"img-resize","data-img-id":item.id,
+        fill:"#ffffff",stroke:"#e03131","stroke-width":2.4
+      }));
+    }
+  });
+}
+
+/* ---------- 圖片縮圖（由頁面渲染裁切，本機產生） ---------- */
+var imageThumbSeq=0;
+function generateImageThumbs(){
+  if(!state.pdf)return;
+  var seq=++imageThumbSeq;
+  var todo=state.imageItems.filter(function(it){
+    return !it.thumb&&it.bbox.w>2&&it.bbox.h>2;
+  }).slice(0,80);
+  if(!todo.length)return;
+  var byPage={};
+  todo.forEach(function(it){(byPage[it.page]=byPage[it.page]||[]).push(it)});
+  var chain=Promise.resolve();
+  Object.keys(byPage).forEach(function(pageKey){
+    chain=chain.then(function(){
+      if(seq!==imageThumbSeq||!state.pdf)return;
+      var n=+pageKey, items=byPage[pageKey];
+      var size=state.pageSizes[n]||{w:595,h:842};
+      var wanted=Math.max.apply(null,items.map(function(it){
+        return Math.min(3,180/Math.max(it.bbox.w,it.bbox.h,1));
+      }));
+      var scale=Math.max(0.5,Math.min(3,wanted,
+        Math.sqrt(4000000/Math.max(1,size.w*size.h))));
+      return state.pdf.getPage(n).then(function(page){
+        var vp=page.getViewport({scale:scale,rotation:0});
+        var canvas=document.createElement("canvas");
+        canvas.width=Math.ceil(vp.width); canvas.height=Math.ceil(vp.height);
+        var ctx=canvas.getContext("2d");
+        ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+        return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+          items.forEach(function(it){
+            var sx=Math.max(0,it.bbox.x*scale), sy=Math.max(0,it.bbox.y*scale);
+            var sw=Math.min(canvas.width-sx,it.bbox.w*scale);
+            var sh=Math.min(canvas.height-sy,it.bbox.h*scale);
+            if(sw<2||sh<2)return;
+            var fit=Math.min(160/sw,120/sh,3);
+            var out=document.createElement("canvas");
+            out.width=Math.max(2,Math.round(sw*fit));
+            out.height=Math.max(2,Math.round(sh*fit));
+            var octx=out.getContext("2d");
+            octx.fillStyle="#ffffff"; octx.fillRect(0,0,out.width,out.height);
+            octx.drawImage(canvas,sx,sy,sw,sh,0,0,out.width,out.height);
+            it.thumb=out.toDataURL("image/jpeg",0.85);
+            document.querySelectorAll('img[data-thumb-for="'+it.id+'"]')
+              .forEach(function(img){img.src=it.thumb});
+          });
+        });
+      }).catch(function(){});
+    });
+  });
+}
+
+/* ---------- 套用刪除／移動到 PDF 位元組 ---------- */
+function locateImageStream(doc,item){
+  if(item.ownerType==="form"){
+    var ref=findRefByTag(doc,item.ownerRefTag);
+    if(!ref)throw new Error("找不到圖片所在的表單物件，文件可能已變更，請重新掃描。");
+    var stream=doc.context.lookup(ref);
+    if(!stream||!stream.dict)throw new Error("表單物件格式異常，無法編輯。");
+    return {ref:ref,stream:stream,ownerDict:stream.dict,page:null};
+  }
+  var page=doc.getPage(item.page-1);
+  var infos=contentStreamInfos(doc,page);
+  var info=infos[item.streamIndex];
+  if(!info)throw new Error("找不到圖片所在的頁面內容串流，請重新掃描。");
+  if(item.streamRefTag&&refTagOf(info.ref)!==item.streamRefTag)
+    throw new Error("文件內容已變更，請重新掃描圖片後再操作。");
+  return {ref:info.ref,stream:info.stream,ownerDict:page.node,page:page};
+}
+function replaceImageContentStream(doc,item,located,newBytes){
+  var newStream=doc.context.flateStream(newBytes);
+  if(located.stream&&located.stream.dict){
+    located.stream.dict.entries().forEach(function(pair){
+      var keyName=pair[0].decodeText();
+      if(["Length","Filter","DecodeParms","F","DL"].indexOf(keyName)<0)
+        newStream.dict.set(pair[0],pair[1]);
+    });
+  }
+  if(located.ref){
+    doc.context.assign(located.ref,newStream);
+    return;
+  }
+  if(item.ownerType==="page"&&located.page){
+    var contents=located.page.node.Contents();
+    var newRef=doc.context.register(newStream);
+    if(contents instanceof PDFLib.PDFArray)contents.set(item.streamIndex,newRef);
+    else located.page.node.set(PDFLib.PDFName.of("Contents"),newRef);
+    return;
+  }
+  throw new Error("圖片所在的物件無法寫回，測試版不支援此結構。");
+}
+function ensureOwnResources(doc,item,located){
+  var ownerDict=located.ownerDict;
+  var raw=dictGet(ownerDict,"Resources");
+  var res=doc.context.lookup(raw);
+  var fallback=null;
+  if(!res){
+    if(item.ownerType==="page"){
+      fallback=resourcesDictOf(doc,located.page,null);
+    }else{
+      /* 表單未自帶 Resources 時繼承上層資源；沿表單鏈重建繼承來源，
+         複製一份給表單，避免動到頁面或其他表單共用的資源。 */
+      var page=doc.getPage(item.page-1);
+      fallback=resourcesDictOf(doc,page,null);
+      var ancestors=item.formAncestors.slice(0,-1);
+      ancestors.forEach(function(tag){
+        var ref=findRefByTag(doc,tag);
+        var formObj=ref?doc.context.lookup(ref):null;
+        if(formObj&&formObj.dict)
+          fallback=resourcesDictOf(doc,formObj.dict,fallback);
+      });
+    }
+    if(!fallback)return null;
+    res=fallback.clone(doc.context);
+    ownerDict.set(PDFLib.PDFName.of("Resources"),res);
+  }else if(raw instanceof PDFLib.PDFRef&&
+      countPdfRefReferences(doc,raw.toString(),null)>1){
+    res=res.clone(doc.context);
+    ownerDict.set(PDFLib.PDFName.of("Resources"),res);
+  }
+  /* XObject 子字典一律複製後再刪項目，避免直接字典或共用參照影響其他頁／表單；
+     被取代的舊字典若已無參照就一併清除，避免它繼續參照待刪除的圖片物件。 */
+  var xoRaw=dictGet(res,"XObject");
+  var xo=xobjectDictOf(doc,res);
+  if(xo){
+    res.set(PDFLib.PDFName.of("XObject"),xo.clone(doc.context));
+    if(xoRaw instanceof PDFLib.PDFRef)
+      purgeUnreferencedPdfObject(doc,xoRaw.toString(),{});
+  }
+  if(raw instanceof PDFLib.PDFRef)
+    purgeUnreferencedPdfObject(doc,raw.toString(),{});
+  return res;
+}
+function contentBytesUseXObject(bytesList,name){
+  var used=false;
+  bytesList.forEach(function(bytes){
+    if(used)return;
+    var tokens;
+    try{tokens=tokenizeContentStream(bytes)}catch(e){return}
+    var operands=[];
+    tokens.forEach(function(tok){
+      if(tok.type==="inlineImage"){operands=[];return}
+      if(tok.type!=="keyword"||tok.value==="true"||tok.value==="false"||tok.value==="null"){
+        operands.push(tok);return;
+      }
+      if(tok.value==="Do"){
+        var names=operands.filter(function(o){return o.type==="name"});
+        if(names.length&&names[names.length-1].value===name)used=true;
+      }
+      operands=[];
+    });
+  });
+  return used;
+}
+function originalResourcesForItem(doc,item,located){
+  if(item.ownerType==="page")return resourcesDictOf(doc,located.page,null);
+  var own=resourcesDictOf(doc,located.stream.dict,null);
+  if(own)return own;
+  var page=doc.getPage(item.page-1);
+  var fallback=resourcesDictOf(doc,page,null);
+  item.formAncestors.slice(0,-1).forEach(function(tag){
+    var ref=findRefByTag(doc,tag);
+    var formObj=ref?doc.context.lookup(ref):null;
+    if(formObj&&formObj.dict)
+      fallback=resourcesDictOf(doc,formObj.dict,fallback);
+  });
+  return fallback;
+}
+function xobjectNameUsedAnywhere(doc,name){
+  /* 檢查所有可能的內容／表單／圖樣／註解外觀串流；有串流無法解碼時保守視為仍在使用。 */
+  var unknown=false, used=false;
+  doc.context.enumerateIndirectObjects().forEach(function(pair){
+    if(used)return;
+    var obj=pair[1];
+    if(!(obj instanceof PDFLib.PDFRawStream)&&
+       !(obj instanceof PDFLib.PDFContentStream))return;
+    var dict=obj.dict;
+    if(!dict)return;
+    var type=pdfObjName(dictLookup(dict,"Type"));
+    var subtype=pdfObjName(dictLookup(dict,"Subtype"));
+    if(subtype==="Image"||type==="Metadata"||type==="ObjStm"||
+       type==="XRef"||type==="EmbeddedFile"||dictLookup(dict,"Length1"))return;
+    var bytes;
+    try{bytes=decodeContentStreamBytes(obj)}
+    catch(e){unknown=true;return}
+    if(contentBytesUseXObject([bytes],name))used=true;
+  });
+  return used||unknown;
+}
+function cleanupDeletedImageResource(doc,item,located,newContentBytes){
+  if(item.kind!=="xobject"||!item.resourceName)return;
+  var ownerBytes=[newContentBytes];
+  if(item.ownerType==="page"&&located.page){
+    contentStreamInfos(doc,located.page).forEach(function(info,idx){
+      if(idx===item.streamIndex)return;
+      try{ownerBytes.push(decodeContentStreamBytes(info.stream))}catch(e){}
+    });
+  }
+  if(contentBytesUseXObject(ownerBytes,item.resourceName))return;
+  var originalResources=originalResourcesForItem(doc,item,located);
+  var resources=ensureOwnResources(doc,item,located);
+  var xo=xobjectDictOf(doc,resources);
+  var entry=xobjectEntryByName(xo,item.resourceName);
+  if(entry)xo.delete(entry.key);
+  /* 繼承／共用資源裡的原始項目：若該名稱在全文件已無任何繪製指令使用，
+     一併移除，圖片物件才能真正清除，而不是只從目前頁面消失。 */
+  if(originalResources&&originalResources!==resources&&
+     !xobjectNameUsedAnywhere(doc,item.resourceName)){
+    var xoOrig=xobjectDictOf(doc,originalResources);
+    var entryOrig=xobjectEntryByName(xoOrig,item.resourceName);
+    if(entryOrig&&(!item.refTag||
+        (entryOrig.value instanceof PDFLib.PDFRef&&
+         entryOrig.value.toString()===item.refTag)))
+      xoOrig.delete(entryOrig.key);
+  }
+  if(item.refTag)purgeUnreferencedPdfObject(doc,item.refTag,{});
+}
+function buildImageEditBytes(item,action,pendingMatrix){
+  return PDFLib.PDFDocument.load(state.bytes.slice()).then(function(doc){
+    var located=locateImageStream(doc,item);
+    var data=decodeContentStreamBytes(located.stream);
+    var text=bytesToLatin1(data);
+    var segment=text.slice(item.tokenStart,item.tokenEnd);
+    if(item.kind==="xobject"){
+      if(segment.indexOf(item.rawName)!==0||!/Do\s*$/.test(segment))
+        throw new Error("圖片指令位置已變更，請重新掃描後再操作。");
+    }else if(segment.indexOf("BI")!==0||!/EI\s*$/.test(segment)){
+      throw new Error("內嵌圖片位置已變更，請重新掃描後再操作。");
+    }
+    var replacement="";
+    if(action==="move"){
+      if(!pendingMatrix)throw new Error("尚未預覽新的位置或尺寸。");
+      var page=doc.getPage(item.page-1);
+      var crop=page.getCropBox();
+      var uiToPdf=[1,0,0,-1,crop.x,crop.y+crop.height];
+      var pdfToUi=matInvert(uiToPdf);
+      var desired=matCompose(uiToPdf,
+        matCompose(pendingMatrix,matCompose(pdfToUi,item.matrixPdf)));
+      var baseInv=matInvert(item.baseMatrix);
+      var localInv=matInvert(item.localCtm);
+      if(!baseInv||!localInv)
+        throw new Error("圖片變換矩陣無法反算，無法移動這張圖片。");
+      var m=matCompose(localInv,matCompose(baseInv,desired));
+      replacement="q "+m.map(fmtPdfNum).join(" ")+" cm "+segment+" Q";
+    }
+    var newText=text.slice(0,item.tokenStart)+replacement+text.slice(item.tokenEnd);
+    var newBytes=latin1ToBytes(newText);
+    replaceImageContentStream(doc,item,located,newBytes);
+    if(action==="delete")cleanupDeletedImageResource(doc,item,located,newBytes);
+    if(doc.catalog.lookup(PDFLib.PDFName.of("AcroForm")))
+      doc.getForm().updateFieldAppearances=function(){};
+    return doc.save();
+  });
+}
+function verifyImageEditBytes(out,item,action,pendingMatrix){
+  if(state.imageTruncated)return Promise.resolve();
+  return scanPdfImages(out).then(function(res){
+    if(action==="delete"){
+      if(res.items.length!==state.imageItems.length-1)
+        throw new Error("刪除後驗證未通過（圖片數量不符），已取消更動。");
+    }else{
+      var found=res.items.filter(function(it){
+        return it.page===item.page&&it.ordinal===item.ordinal;
+      })[0];
+      if(!found)throw new Error("移動後驗證未通過（找不到圖片），已取消更動。");
+      var pts=item.corners.map(function(p){return matApply(pendingMatrix,p.x,p.y)});
+      var xs=pts.map(function(p){return p.x}), ys=pts.map(function(p){return p.y});
+      var expected={x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),
+        w:Math.max.apply(null,xs)-Math.min.apply(null,xs),
+        h:Math.max.apply(null,ys)-Math.min.apply(null,ys)};
+      if(Math.abs(found.bbox.x-expected.x)>2||Math.abs(found.bbox.y-expected.y)>2||
+         Math.abs(found.bbox.w-expected.w)>2||Math.abs(found.bbox.h-expected.h)>2)
+        throw new Error("移動後驗證未通過（新位置不符），已取消更動。");
+    }
+  });
+}
+function trimImageHistory(){
+  var cap=state.bytes&&state.bytes.length>30*1024*1024?3:12;
+  while(state.imageUndoStack.length>cap)state.imageUndoStack.shift();
+  while(state.imageRedoStack.length>cap)state.imageRedoStack.shift();
+}
+function performImageOperation(action){
+  var item=getSelectedImage();
+  if(!item){toast("先選一張圖片。");return Promise.reject(new Error("no image"))}
+  if(!item.editable){toast(item.reason||"這張圖片不支援編輯。");
+    return Promise.reject(new Error("unsupported"))}
+  if(state.busy){toast("正在處理文件，請稍候。");
+    return Promise.reject(new Error("busy"))}
+  var pendingMatrix=pendingImageMatrix(item);
+  if(action==="move"&&!pendingMatrix){
+    toast("先拖曳圖片或拉右下角調整大小，再按「套用」。");
+    return Promise.reject(new Error("no pending"));
+  }
+  var before=snapshotDoc();
+  var pageNum=item.page, itemId=item.id;
+  state.busy=true; updateDocUndoBtn(); updateImageControls();
+  return buildImageEditBytes(item,action,pendingMatrix).then(function(out){
+    return verifyImageEditBytes(out,item,action,pendingMatrix).then(function(){
+      return loadPdf(out,state.fileName,{
+        keepImageHistory:true,
+        preserve:{annotations:state.annotations,bookmarks:state.bookmarks,
+          formValues:state.formValues,currentPage:pageNum,
+          scale:state.scale,rotation:state.rotation,
+          imageEditCount:(state.imageEditCount||0)+1}
+      });
+    });
+  }).then(function(){
+    state.imageUndoStack.push(before);
+    state.imageRedoStack=[];
+    trimImageHistory();
+    state.pendingImageEdit=null;
+    state.selectedImageId=action==="delete"?null:itemId;
+    state.busy=false; updateDocUndoBtn();
+    setTool("imageEdit");
+    return scanImages();
+  }).then(function(){
+    if(action!=="delete"&&getSelectedImage())scrollToImage(getSelectedImage());
+    if(state.tab==="images")renderImagePanel();
+    updateImageControls();
+    toast(action==="delete"
+      ?"已真正移除這張圖片的繪製指令（不是白框遮蓋）。原檔未更動，按「下載 PDF」取得新檔；也可復原圖片操作。"
+      :"已移動／縮放圖片並保留原圖畫質。原檔未更動，按「下載 PDF」取得新檔；也可復原圖片操作。");
+  }).catch(function(e){
+    state.busy=false; updateDocUndoBtn(); updateImageControls();
+    console.error(e);
+    toast("圖片操作失敗，文件未更動："+(e.message||"文件可能有加密或特殊格式。"));
+    throw e;
+  });
+}
+function requestDeleteSelectedImage(){
+  var item=getSelectedImage();
+  if(!item){toast("先選一張圖片。");return}
+  if(!item.editable){toast(item.reason||"這張圖片不支援刪除。");return}
+  openModal("刪除這張圖片？",
+    "將真正移除第 "+item.page+" 頁這張圖片在頁面內容中的繪製指令，不是蓋白框遮蓋；"+
+    "若圖片物件已無其他參照，也會一併移除。原檔不會被更動，下載時產生新 PDF，操作後仍可復原。",
+    function(body){
+      var p=document.createElement("p"); p.className="panel-note";
+      p.textContent="顯示尺寸約 "+Math.round(item.bbox.w)+"×"+Math.round(item.bbox.h)+
+        " pt，位置左上 ("+Math.round(item.bbox.x)+", "+Math.round(item.bbox.y)+")。"+
+        (item.warnings.length?"注意："+item.warnings.join(" "):"");
+      body.appendChild(p);
+    },"刪除圖片",function(){
+      performImageOperation("delete").catch(function(){});
+    });
+}
+function loadImageHistorySnapshot(snap,message){
+  state.busy=true; updateDocUndoBtn(); updateImageControls();
+  return loadPdf(snap.bytes,snap.fileName,{
+    keepImageHistory:true,
+    preserve:{annotations:snap.annotations,bookmarks:snap.bookmarks,
+      formValues:snap.formValues,currentPage:snap.currentPage,
+      scale:snap.scale,rotation:snap.rotation,
+      imageEditCount:snap.imageEditCount||0}
+  }).then(function(){
+    state.pendingImageEdit=null; state.selectedImageId=null;
+    state.busy=false; updateDocUndoBtn();
+    setTool("imageEdit");
+    return scanImages();
+  }).then(function(){
+    if(state.tab==="images")renderImagePanel();
+    updateImageControls();
+    toast(message);
+  }).catch(function(e){
+    state.busy=false; updateDocUndoBtn(); updateImageControls();
+    console.error(e);
+    toast("復原／重做失敗："+(e.message||"文件格式異常。"));
+    throw e;
+  });
+}
+function undoImageOperation(){
+  if(state.busy||!state.imageUndoStack.length)return;
+  var snap=state.imageUndoStack[state.imageUndoStack.length-1];
+  var current=snapshotDoc();
+  loadImageHistorySnapshot(snap,"已復原上一個圖片操作。").then(function(){
+    state.imageUndoStack.pop();
+    state.imageRedoStack.push(current);
+    trimImageHistory(); updateImageControls();
+    if(state.tab==="images")renderImagePanel();
+  }).catch(function(){});
+}
+function redoImageOperation(){
+  if(state.busy||!state.imageRedoStack.length)return;
+  var snap=state.imageRedoStack[state.imageRedoStack.length-1];
+  var current=snapshotDoc();
+  loadImageHistorySnapshot(snap,"已重做圖片操作。").then(function(){
+    state.imageRedoStack.pop();
+    state.imageUndoStack.push(current);
+    trimImageHistory(); updateImageControls();
+    if(state.tab==="images")renderImagePanel();
+  }).catch(function(){});
+}
+
+/* ---------- 圖片面板與浮動操作列 ---------- */
+function imageKindLabel(item){
+  if(item.kind==="inline")return "內嵌圖片";
+  if(item.ownerType==="form")return "表單內圖片";
+  return "圖片物件";
+}
+function imageMetaText(item){
+  var parts=[
+    "顯示 "+Math.round(item.bbox.w)+"×"+Math.round(item.bbox.h)+" pt（約 "+
+      Math.round(item.bbox.w*25.4/72)+"×"+Math.round(item.bbox.h*25.4/72)+" mm）",
+    "左上 ("+Math.round(item.bbox.x)+", "+Math.round(item.bbox.y)+")"
+  ];
+  if(item.pixelWidth&&item.pixelHeight)
+    parts.push("像素 "+item.pixelWidth+"×"+item.pixelHeight);
+  parts.push(imageKindLabel(item)+(item.resourceName?" /"+item.resourceName:""));
+  if(item.filter)parts.push(item.filter);
+  if(item.colorSpace)parts.push(item.colorSpace);
+  return parts.join("・");
+}
+function updateImageControls(){
+  var item=getSelectedImage();
+  var bar=$("imageActionBar");
+  if(bar){
+    var show=!!item&&state.tool==="imageEdit"&&!!state.pdf;
+    bar.hidden=!show;
+    if(show){
+      var bb=imageBboxWithPending(item);
+      $("imageActionText").textContent=
+        "第 "+item.page+" 頁圖片 "+item.ordinal+"・"+Math.round(bb.w)+"×"+
+        Math.round(bb.h)+" pt"+
+        (state.pendingImageEdit?"・已預覽新位置，按「套用」才寫入":"・拖曳移動，拉右下角縮放");
+    }
+  }
+  var hasPending=!!state.pendingImageEdit;
+  document.querySelectorAll(".js-image-apply").forEach(function(b){
+    b.disabled=!hasPending||state.busy;
+  });
+  document.querySelectorAll(".js-image-cancel").forEach(function(b){
+    b.disabled=!hasPending||state.busy;
+  });
+  document.querySelectorAll(".js-image-delete").forEach(function(b){
+    b.disabled=!item||!item.editable||state.busy;
+  });
+  document.querySelectorAll(".js-image-undo").forEach(function(b){
+    b.disabled=!state.imageUndoStack.length||state.busy;
+  });
+  document.querySelectorAll(".js-image-redo").forEach(function(b){
+    b.disabled=!state.imageRedoStack.length||state.busy;
+  });
+  if(item&&document.activeElement&&
+     !document.activeElement.classList.contains("js-image-num")){
+    var bb2=imageBboxWithPending(item);
+    var vals={imgNumX:bb2.x,imgNumY:bb2.y,imgNumW:bb2.w,imgNumH:bb2.h};
+    Object.keys(vals).forEach(function(id){
+      var input=$(id);
+      if(input)input.value=Math.round(vals[id]*10)/10;
+    });
+  }
+}
+function renderImagePanel(){
+  var body=$("sideBody"); body.innerHTML="";
+  if(!state.pdf){
+    body.innerHTML='<div class="side-empty">開啟 PDF 後，這裡會列出每頁偵測到的原圖片，可選取、刪除、拖移與縮放。沒有檔案可先載入範例文件，範例內含可測試的圖片。</div>';
+    return;
+  }
+  var intro=document.createElement("p"); intro.className="panel-note";
+  intro.textContent="測試版：刪除會真正移除頁面內容中的圖片繪製指令，不是蓋白框；"+
+    "移動／縮放保留原圖片物件與畫質。若圖片與整頁黏在一起（整頁掃描圖、背景圖）無法單獨選取，"+
+    "請按「框選擷取移動」，框住範圍切成獨立圖片再拖移。所有操作只改目前文件，原檔不動，完成後按「下載 PDF」。";
+  body.appendChild(intro);
+
+  var actions=document.createElement("div"); actions.className="panel-actions";
+  actions.appendChild(smallBtn("✂ 框選擷取移動","框住與整頁黏在一起的圖片，擷取後拖移",function(){
+    setTool("cutout");
+    if(window.innerWidth<=760)$("sidebar").classList.remove("open");
+    toast("在頁面上拖曳框住要擷取移動的圖片範圍。");
+  },"primary"));
+  actions.appendChild(smallBtn("輸入範圍擷取","輸入座標精確框選擷取目前頁",openCutoutNumericModal));
+  actions.appendChild(smallBtn("重新掃描","重新掃描各頁圖片",function(){scanImages()}));
+  var undoBtn=smallBtn("↩ 復原圖片操作","復原上一個圖片刪除／移動",undoImageOperation);
+  undoBtn.className+=" js-image-undo"; actions.appendChild(undoBtn);
+  var redoBtn=smallBtn("↪ 重做","重做圖片操作",redoImageOperation);
+  redoBtn.className+=" js-image-redo"; actions.appendChild(redoBtn);
+  body.appendChild(actions);
+
+  if(state.imageScanning){
+    var scanning=document.createElement("div"); scanning.className="side-empty";
+    scanning.textContent="正在掃描各頁圖片物件…";
+    body.appendChild(scanning);
+  }
+  if(state.imageError){
+    var err=document.createElement("div"); err.className="img-warning";
+    err.textContent=state.imageError;
+    body.appendChild(err);
+  }
+  var editableCount=state.imageItems.filter(function(it){return it.editable}).length;
+  var summary=document.createElement("p"); summary.className="panel-note";
+  summary.textContent=state.imageScanning?"掃描中…":
+    "共偵測到 "+state.imageItems.length+" 張圖片出現處（可編輯 "+editableCount+
+    "，不支援 "+(state.imageItems.length-editableCount)+"）。點清單或頁面上的框選即可選取。";
+  body.appendChild(summary);
+  if(state.imageTruncated){
+    var trunc=document.createElement("div"); trunc.className="img-warning";
+    trunc.textContent="圖片數量超過 "+MAX_IMAGE_ITEMS+" 張上限，清單只顯示前 "+MAX_IMAGE_ITEMS+" 張。";
+    body.appendChild(trunc);
+  }
+  state.imageErrors.slice(0,5).forEach(function(e){
+    var warn=document.createElement("div"); warn.className="img-warning";
+    warn.textContent=e.message;
+    body.appendChild(warn);
+  });
+
+  var item=getSelectedImage();
+  if(item){
+    var detail=document.createElement("section"); detail.className="img-detail";
+    var title=document.createElement("h3");
+    title.textContent="已選取：第 "+item.page+" 頁圖片 "+item.ordinal;
+    detail.appendChild(title);
+    var meta=document.createElement("p"); meta.className="panel-note";
+    meta.textContent=imageMetaText(item);
+    detail.appendChild(meta);
+    if(!item.editable){
+      var reason=document.createElement("div"); reason.className="img-warning";
+      reason.textContent="不支援編輯："+item.reason;
+      detail.appendChild(reason);
+    }
+    item.warnings.forEach(function(w){
+      var warn=document.createElement("div"); warn.className="img-warning";
+      warn.textContent=w;
+      detail.appendChild(warn);
+    });
+    if(item.editable){
+      var bb=imageBboxWithPending(item);
+      var nums=document.createElement("div"); nums.className="img-nums";
+      [["imgNumX","位置 X（pt）",bb.x],["imgNumY","位置 Y（pt）",bb.y],
+       ["imgNumW","寬度（pt）",bb.w],["imgNumH","高度（pt）",bb.h]
+      ].forEach(function(spec){
+        var lab=document.createElement("label"); lab.textContent=spec[1];
+        var input=document.createElement("input");
+        input.type="number"; input.step="1"; input.id=spec[0];
+        input.className="js-image-num";
+        input.setAttribute("aria-label",spec[1]);
+        input.value=Math.round(spec[2]*10)/10;
+        input.onchange=function(){
+          setPendingImageFromBbox(
+            parseFloat($("imgNumX").value),parseFloat($("imgNumY").value),
+            parseFloat($("imgNumW").value),parseFloat($("imgNumH").value));
+        };
+        lab.appendChild(input);
+        nums.appendChild(lab);
+      });
+      detail.appendChild(nums);
+      var hint=document.createElement("p"); hint.className="panel-note";
+      hint.textContent="在頁面上拖曳圖片移動，拉右下角圓點縮放（按住 Shift 等比例），或改上方數值預覽；按「套用」才真正寫入文件。";
+      detail.appendChild(hint);
+      var ops=document.createElement("div"); ops.className="panel-actions";
+      var applyBtn=smallBtn("套用移動／縮放","把預覽位置寫入文件",function(){
+        performImageOperation("move").catch(function(){});
+      },"primary");
+      applyBtn.className+=" js-image-apply"; ops.appendChild(applyBtn);
+      var cancelBtn=smallBtn("取消移動","放棄未套用的位置預覽",cancelPendingImageEdit);
+      cancelBtn.className+=" js-image-cancel"; ops.appendChild(cancelBtn);
+      ops.appendChild(smallBtn("放大","放大 10% 預覽",function(){scalePendingImage(1.1)}));
+      ops.appendChild(smallBtn("縮小","縮小 10% 預覽",function(){scalePendingImage(0.9)}));
+      var delBtn=smallBtn("刪除此圖片","真正移除圖片繪製指令",requestDeleteSelectedImage,"danger");
+      delBtn.className+=" js-image-delete"; ops.appendChild(delBtn);
+      detail.appendChild(ops);
+    }
+    body.appendChild(detail);
+  }
+
+  if(!state.imageScanning&&!state.imageItems.length&&!state.imageError){
+    var empty=document.createElement("div"); empty.className="side-empty";
+    empty.textContent="這份文件沒有偵測到圖片物件。若畫面上的圖形是向量線條、圖表框或文字轉外框，它們不是圖片物件，無法用刪圖片的方式處理；但仍可用「框選擷取移動」框住範圍，切成圖片再拖移。";
+    body.appendChild(empty);
+  }
+
+  var lastPage=0;
+  state.imageItems.forEach(function(it){
+    if(it.page!==lastPage){
+      lastPage=it.page;
+      var heading=document.createElement("h3"); heading.className="img-page-heading";
+      heading.textContent="第 "+it.page+" 頁";
+      body.appendChild(heading);
+    }
+    var card=document.createElement("div");
+    card.className="img-item"+(it.id===state.selectedImageId?" active":"");
+    card.tabIndex=0; card.setAttribute("role","button");
+    card.setAttribute("aria-label","選取第 "+it.page+" 頁圖片 "+it.ordinal);
+    var thumb=document.createElement("img");
+    thumb.className="img-thumb"; thumb.alt="";
+    thumb.dataset.thumbFor=it.id;
+    thumb.src=it.thumb||"data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+    card.appendChild(thumb);
+    var info=document.createElement("div"); info.className="img-info";
+    var name=document.createElement("b");
+    name.textContent="圖片 "+it.ordinal+"・"+imageKindLabel(it);
+    info.appendChild(name);
+    var meta2=document.createElement("div"); meta2.className="img-meta";
+    meta2.textContent=imageMetaText(it);
+    info.appendChild(meta2);
+    var badges=document.createElement("div"); badges.className="img-badges";
+    var badge=document.createElement("span");
+    badge.className="badge "+(it.editable?"ok":"bad");
+    badge.textContent=it.editable?"可刪除／移動":"不支援";
+    badges.appendChild(badge);
+    if(it.bbox.w>=it.pageWidth*0.92&&it.bbox.h>=it.pageHeight*0.92){
+      var full=document.createElement("span");
+      full.className="badge warn"; full.textContent="疑似整頁圖";
+      badges.appendChild(full);
+    }
+    if(it.warnings.some(function(w){return w.indexOf("重複出現")>=0})){
+      var rep=document.createElement("span");
+      rep.className="badge warn"; rep.textContent="重複使用";
+      badges.appendChild(rep);
+    }
+    info.appendChild(badges);
+    if(!it.editable){
+      var why=document.createElement("div"); why.className="img-meta";
+      why.textContent=it.reason;
+      info.appendChild(why);
+    }
+    card.appendChild(info);
+    function choose(){
+      if(state.pendingImageEdit&&it.id!==state.selectedImageId){
+        toast("已有未套用的圖片移動／縮放，請先按「套用」或「取消」，再選其他圖片。");
+        return;
+      }
+      setTool("imageEdit");
+      selectImage(it.id,{goto:true});
+      if(window.innerWidth<=760)$("sidebar").classList.remove("open");
+    }
+    card.onclick=choose;
+    card.onkeydown=function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}
+    };
+    body.appendChild(card);
+  });
+
+  var limits=document.createElement("p"); limits.className="panel-note";
+  limits.textContent="限制：整頁掃描圖刪除後整頁可能空白；背景／浮水印若放在多處共用的表單裡會標示不支援；"+
+    "向量圖形、圖樣填色、註解外觀與 Type3 字型內的圖片不在掃描範圍。刪除後若同一圖片物件仍被其他處參照，物件會保留，只移除選取的這一次出現。"+
+    "框選擷取是切圖＋原位置補背景色，不是把原 PDF 結構拆開：背景非純白可能留方塊痕跡、框內文字會一併切走、擷取圖放大太多可能模糊，且先在本頁移動。";
+  body.appendChild(limits);
+  updateImageControls();
+  generateImageThumbs();
+}
+
+$("imageEditBtn").onclick=function(){
+  if(!requireDoc("編輯原圖片"))return;
+  setTool("imageEdit");
+  openPanel("images");
+  if(!state.imageItems.length&&!state.imageScanning)scanImages();
+};
+$("imageApplyBtn").onclick=function(){performImageOperation("move").catch(function(){})};
+$("imageCancelBtn").onclick=cancelPendingImageEdit;
+$("imageDeleteBtn").onclick=requestDeleteSelectedImage;
+$("imageUndoBtn").onclick=undoImageOperation;
+$("imageRedoBtn").onclick=redoImageOperation;
+$("imageListBtn").onclick=function(){openPanel("images")};
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape")return;
+  if($("modalBack").classList.contains("open"))return;
+  if(state.pendingImageEdit){cancelPendingImageEdit();toast("已取消未套用的圖片移動／縮放。")}
+  else if(state.tool==="imageEdit"&&state.selectedImageId)selectImage(null);
+});
+
+/* ================= 框選擷取移動（圖片與整頁黏在一起時） =================
+   作法：把框選範圍的頁面畫面以高解析度擷取成一張獨立圖片，
+   原位置先覆蓋一塊背景色，再把擷取圖放回原處並寫入文件內容；
+   之後它就是一般圖片物件，可用原圖編輯拖移、縮放、刪除。
+   這是「切圖＋補白」，不是把原 PDF 的圖片結構拆開：
+   原圖仍在背景色底下（被遮住），背景非純色會留方塊痕跡。 */
+function clampCutoutRect(n,rect){
+  var size=state.pageSizes[n];
+  if(!size||!rect)return null;
+  var x=Math.max(0,Math.min(size.w,rect.x));
+  var y=Math.max(0,Math.min(size.h,rect.y));
+  var x2=Math.max(0,Math.min(size.w,rect.x+rect.w));
+  var y2=Math.max(0,Math.min(size.h,rect.y+rect.h));
+  if(x2-x<1||y2-y<1)return null;
+  return {x:x,y:y,w:x2-x,h:y2-y};
+}
+function cutoutScale(n,rect){
+  var size=state.pageSizes[n]||{w:595,h:842};
+  var longEdge=Math.max(rect.w,rect.h,1);
+  /* 小範圍拉高倍率保清晰，大範圍以畫布像素上限控管記憶體 */
+  var scale=Math.min(6,Math.max(2.5,2200/longEdge));
+  scale=Math.min(scale,Math.sqrt(16000000/Math.max(1,size.w*size.h)));
+  scale=Math.min(scale,4200/Math.max(size.w,size.h));
+  return Math.max(0.5,scale);
+}
+function sampleBorderColor(canvas,rect,scale){
+  var ctx=canvas.getContext("2d");
+  var x0=rect.x*scale,y0=rect.y*scale;
+  var x1=(rect.x+rect.w)*scale,y1=(rect.y+rect.h)*scale;
+  var pts=[];
+  /* 取樣點放在框外 2.5pt 與 5pt，避免取到圖片本身的邊框線顏色 */
+  [2.5*scale,5*scale].forEach(function(off){
+    var stepX=Math.max(2,(x1-x0)/60), stepY=Math.max(2,(y1-y0)/60);
+    for(var x=x0;x<=x1;x+=stepX){pts.push([x,y0-off]);pts.push([x,y1+off])}
+    for(var y=y0;y<=y1;y+=stepY){pts.push([x0-off,y]);pts.push([x1+off,y])}
+  });
+  var r=0,g=0,b=0,count=0;
+  pts.forEach(function(p){
+    var px=Math.round(p[0]),py=Math.round(p[1]);
+    if(px<0||py<0||px>=canvas.width||py>=canvas.height)return;
+    try{
+      var d=ctx.getImageData(px,py,1,1).data;
+      r+=d[0];g+=d[1];b+=d[2];count++;
+    }catch(e){}
+  });
+  if(!count)return "#ffffff";
+  function hex(v){return Math.round(v/count).toString(16).padStart(2,"0")}
+  return "#"+hex(r)+hex(g)+hex(b);
+}
+function captureCutout(n,rect){
+  var scale=cutoutScale(n,rect);
+  return state.pdf.getPage(n).then(function(page){
+    /* 以未旋轉座標渲染，擷取圖方向與頁面內容一致（檢視旋轉不影響） */
+    var vp=page.getViewport({scale:scale,rotation:0});
+    var canvas=document.createElement("canvas");
+    canvas.width=Math.ceil(vp.width); canvas.height=Math.ceil(vp.height);
+    var ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
+    return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+      var sampled=sampleBorderColor(canvas,rect,scale);
+      var sx=rect.x*scale,sy=rect.y*scale;
+      var sw=rect.w*scale,sh=rect.h*scale;
+      var out=document.createElement("canvas");
+      out.width=Math.max(2,Math.round(sw));
+      out.height=Math.max(2,Math.round(sh));
+      var octx=out.getContext("2d");
+      octx.fillStyle="#ffffff"; octx.fillRect(0,0,out.width,out.height);
+      octx.drawImage(canvas,sx,sy,sw,sh,0,0,out.width,out.height);
+      var usePng=out.width*out.height<=2000000;
+      var dataUrl=usePng?out.toDataURL("image/png")
+        :out.toDataURL("image/jpeg",0.92);
+      return {dataUrl:dataUrl,scale:scale,sampledColor:sampled,
+        pixelWidth:out.width,pixelHeight:out.height};
+    });
+  });
+}
+function performCutout(n,rect,bgMode,bgColor){
+  if(!state.pdf)return Promise.reject(new Error("no document"));
+  rect=clampCutoutRect(n,rect);
+  if(!rect||rect.w<=8||rect.h<=8){
+    toast("框選範圍太小，請拖曳框住要擷取移動的圖片。");
+    return Promise.reject(new Error("rect too small"));
+  }
+  if(state.busy){toast("正在處理文件，請稍候。");
+    return Promise.reject(new Error("busy"))}
+  if(state.pendingImageEdit){
+    toast("已有未套用的圖片移動／縮放，請先按「套用」或「取消」，再做框選擷取。");
+    return Promise.reject(new Error("pending image edit"));
+  }
+  if(!window.PDFLib){toast("存檔引擎載入失敗，程式檔案可能不完整。");
+    return Promise.reject(new Error("no pdf-lib"))}
+  var before=snapshotDoc();
+  var imageCountBefore=state.imageItems.length;
+  var truncatedBefore=state.imageTruncated;
+  state.busy=true; updateDocUndoBtn(); updateImageControls();
+  toast("正在擷取框選範圍…");
+  return captureCutout(n,rect).then(function(cap){
+    var coverColor="#ffffff";
+    if(bgMode==="auto")coverColor=cap.sampledColor;
+    else if(bgMode==="custom"&&/^#[0-9a-f]{6}$/i.test(bgColor||""))
+      coverColor=bgColor.toLowerCase();
+    return PDFLib.PDFDocument.load(state.bytes.slice()).then(function(doc){
+      var page=doc.getPage(n-1);
+      var crop=page.getCropBox();
+      var img=dataUrlToBytes(cap.dataUrl);
+      return (img.kind==="png"?doc.embedPng(img.bytes):doc.embedJpg(img.bytes))
+      .then(function(embedded){
+        /* 補色塊略放大 0.75pt，避免移動後邊緣露出原圖細邊 */
+        var pad=0.75;
+        var cx=Math.max(0,rect.x-pad),cy=Math.max(0,rect.y-pad);
+        var cw=Math.min(crop.width,rect.x+rect.w+pad)-cx;
+        var ch=Math.min(crop.height,rect.y+rect.h+pad)-cy;
+        page.drawRectangle({
+          x:crop.x+cx,y:crop.y+crop.height-(cy+ch),
+          width:cw,height:ch,color:hexRgb(coverColor)
+        });
+        page.drawImage(embedded,{
+          x:crop.x+rect.x,y:crop.y+crop.height-(rect.y+rect.h),
+          width:rect.w,height:rect.h
+        });
+        if(doc.catalog.lookup(PDFLib.PDFName.of("AcroForm")))
+          doc.getForm().updateFieldAppearances=function(){};
+        return doc.save();
+      });
+    }).then(function(out){
+      if(truncatedBefore)return out;
+      return scanPdfImages(out).then(function(res){
+        if(res.items.length!==imageCountBefore+1)
+          throw new Error("擷取後驗證未通過（圖片數量不符），已取消更動。");
+        var found=res.items.filter(function(it){
+          return it.page===n&&Math.abs(it.bbox.x-rect.x)<=2&&
+            Math.abs(it.bbox.y-rect.y)<=2&&
+            Math.abs(it.bbox.w-rect.w)<=2&&Math.abs(it.bbox.h-rect.h)<=2;
+        })[0];
+        if(!found)throw new Error("擷取後驗證未通過（找不到擷取圖），已取消更動。");
+        return out;
+      });
+    }).then(function(out){
+      return loadPdf(out,state.fileName,{
+        keepImageHistory:true,
+        preserve:{annotations:state.annotations,bookmarks:state.bookmarks,
+          formValues:state.formValues,currentPage:n,
+          scale:state.scale,rotation:state.rotation,
+          imageEditCount:(state.imageEditCount||0)+1}
+      });
+    }).then(function(){
+      state.imageUndoStack.push(before);
+      state.imageRedoStack=[];
+      trimImageHistory();
+      state.pendingImageEdit=null;
+      state.busy=false; updateDocUndoBtn();
+      setTool("imageEdit");
+      return scanImages();
+    }).then(function(items){
+      var candidates=items.filter(function(it){
+        return it.page===n&&Math.abs(it.bbox.x-rect.x)<=2&&
+          Math.abs(it.bbox.y-rect.y)<=2&&
+          Math.abs(it.bbox.w-rect.w)<=2&&Math.abs(it.bbox.h-rect.h)<=2;
+      });
+      candidates.sort(function(a,b){return b.ordinal-a.ordinal});
+      if(candidates.length)selectImage(candidates[0].id,{goto:true});
+      if(state.tab==="images")renderImagePanel();
+      updateImageControls();
+      toast("已把框選範圍擷取成獨立圖片，原位置已補上背景色。"+
+        "直接拖曳它移動、拉右下角縮放，或按刪除；原檔未更動，完成後按「下載 PDF」，也可用「復原圖片操作」還原。");
+      return candidates[0]||null;
+    });
+  }).catch(function(e){
+    state.busy=false; updateDocUndoBtn(); updateImageControls();
+    console.error(e);
+    toast("框選擷取失敗，文件未更動："+(e.message||"文件可能有加密或特殊格式。"));
+    throw e;
+  });
+}
+function openCutoutModal(n,rect){
+  state.pendingCutout={page:n,rect:rect};
+  renderAnnotations(n);
+  var dpi=Math.round(cutoutScale(n,rect)*72);
+  var bgSelect,bgColorInput;
+  openModal("框選擷取移動",
+    "第 "+n+" 頁框選範圍約 "+Math.round(rect.w)+"×"+Math.round(rect.h)+
+    " pt（約 "+Math.round(rect.w*25.4/72)+"×"+Math.round(rect.h*25.4/72)+
+    " mm），將以約 "+dpi+" dpi 擷取成獨立圖片，原位置覆蓋背景色，"+
+    "接著就能拖移、縮放或刪除。原檔不會被更動，下載時產生新 PDF。",
+    function(body){
+      var warn=document.createElement("div"); warn.className="cutout-warn";
+      var warnTitle=document.createElement("b");
+      warnTitle.textContent="先看清楚：這是切圖＋補背景色，不是把原圖結構拆開。";
+      warn.appendChild(warnTitle);
+      var ul=document.createElement("ul");
+      ["背景不是純色時，補色處會看得出方塊痕跡；可選「自動取樣框邊色」降低痕跡。",
+       "框到的文字、線條會跟著圖片一起被切走，原位置只剩背景色。",
+       "擷取圖是點陣圖，放大太多會模糊；刪除擷取圖後原位置仍是背景色（可用復原還原）。",
+       "擷取圖先放在本頁移動；原圖其實還在補色底下被遮住，不是真正移除。"
+      ].forEach(function(text){
+        var li=document.createElement("li"); li.textContent=text; ul.appendChild(li);
+      });
+      warn.appendChild(ul);
+      body.appendChild(warn);
+      bgSelect=modalField(body,"原位置背景色",selectInput([
+        ["white","白色（預設）"],
+        ["auto","自動取樣框邊平均色（米白／灰底較自然）"],
+        ["custom","自訂顏色（用右邊色票選）"]
+      ],"white"));
+      var row=document.createElement("div"); row.className="cutout-bg-row";
+      var lab=document.createElement("span"); lab.textContent="自訂顏色";
+      bgColorInput=document.createElement("input");
+      bgColorInput.type="color"; bgColorInput.value="#ffffff";
+      bgColorInput.setAttribute("aria-label","自訂背景色");
+      bgColorInput.addEventListener("input",function(){bgSelect.value="custom"});
+      row.appendChild(lab); row.appendChild(bgColorInput);
+      body.appendChild(row);
+    },"擷取並移動",function(){
+      var mode=bgSelect.value,color=bgColorInput.value;
+      state.pendingCutout=null;
+      renderAnnotations(n);
+      performCutout(n,rect,mode,color).catch(function(){});
+    });
+}
+$("cutoutBtn").onclick=function(){
+  if(!requireDoc("框選擷取"))return;
+  setTool("cutout");
+  toast("在頁面上拖曳框住與整頁黏在一起的圖片範圍，放開後確認擷取。");
+};
+/* 精確輸入範圍擷取：拖曳框不準或想對齊邊界時，可直接輸入座標（pt，左上原點） */
+function openCutoutNumericModal(){
+  if(!requireDoc("框選擷取"))return;
+  var n=state.currentPage;
+  var size=state.pageSizes[n]||{w:595,h:842};
+  var def={x:Math.round(size.w*0.15),y:Math.round(size.h*0.3),
+    w:Math.round(size.w*0.7),h:Math.round(size.h*0.3)};
+  var inputs={},bgSelect,bgColorInput;
+  openModal("輸入範圍擷取移動",
+    "在第 "+n+" 頁輸入要擷取的範圍（pt，左上為原點；頁面約 "+
+    Math.round(size.w)+"×"+Math.round(size.h)+" pt）。擷取後原位置覆蓋背景色，"+
+    "圖片變成獨立物件可拖移、縮放或刪除。也可以改用上方「框選擷取」直接在頁面拖曳框選。",
+    function(body){
+      var warn=document.createElement("div"); warn.className="cutout-warn";
+      warn.textContent="這是切圖＋補背景色，不是把原圖結構拆開：背景非純色可能留方塊痕跡、"+
+        "框內文字會一併切走、擷取圖放大太多可能模糊。";
+      body.appendChild(warn);
+      [["x","位置 X（pt）"],["y","位置 Y（pt）"],
+       ["w","寬度（pt）"],["h","高度（pt）"]].forEach(function(spec){
+        var input=document.createElement("input");
+        input.type="number"; input.step="1"; input.min="0";
+        input.value=def[spec[0]];
+        input.setAttribute("aria-label",spec[1]);
+        inputs[spec[0]]=modalField(body,spec[1],input);
+      });
+      bgSelect=modalField(body,"原位置背景色",selectInput([
+        ["white","白色（預設）"],
+        ["auto","自動取樣框邊平均色（米白／灰底較自然）"],
+        ["custom","自訂顏色（用右邊色票選）"]
+      ],"white"));
+      var row=document.createElement("div"); row.className="cutout-bg-row";
+      var lab=document.createElement("span"); lab.textContent="自訂顏色";
+      bgColorInput=document.createElement("input");
+      bgColorInput.type="color"; bgColorInput.value="#ffffff";
+      bgColorInput.setAttribute("aria-label","自訂背景色");
+      bgColorInput.addEventListener("input",function(){bgSelect.value="custom"});
+      row.appendChild(lab); row.appendChild(bgColorInput);
+      body.appendChild(row);
+    },"擷取並移動",function(){
+      var rect={x:parseFloat(inputs.x.value),y:parseFloat(inputs.y.value),
+        w:parseFloat(inputs.w.value),h:parseFloat(inputs.h.value)};
+      if(![rect.x,rect.y,rect.w,rect.h].every(isFinite)||rect.w<=8||rect.h<=8){
+        toast("範圍需為有效數字，寬高至少 9 pt。");
+        return false;
+      }
+      performCutout(n,rect,bgSelect.value,bgColorInput.value).catch(function(){});
+    });
+}
+
 /* ================= 第二階段：文件整理 ================= */
 
 /* ---------- 通用對話框 ---------- */
@@ -1521,7 +3498,13 @@ function openModal(title,sub,buildBody,okLabel,onOk){
   var first=body.querySelector("input,select,textarea,button");
   if(first)setTimeout(function(){first.focus()},40);
 }
-function closeModal(){$("modalBack").classList.remove("open");modalOnOk=null}
+function closeModal(){
+  $("modalBack").classList.remove("open");modalOnOk=null;
+  if(state.pendingCutout){
+    var pc=state.pendingCutout; state.pendingCutout=null;
+    renderAnnotations(pc.page);
+  }
+}
 $("modalCancel").onclick=closeModal;
 $("modalBack").addEventListener("click",function(e){if(e.target===this)closeModal()});
 document.addEventListener("keydown",function(e){
@@ -2073,10 +4056,13 @@ function downloadCurrentPdf(flatten){
   btn.disabled=true; btn.textContent="產生中…";
   buildOutputBytes(flatten).then(function(out){
     downloadBlob(new Blob([out],{type:"application/pdf"}),
-      safeDownloadName(state.fileName,flatten?"壓平版":"處理版","pdf"));
+      safeDownloadName(state.fileName,
+        flatten?"壓平版":(state.imageEditCount?"圖片編輯版":"處理版"),"pdf"));
     toast(flatten
       ?"已下載壓平版 PDF：批註與表單已變成一般內容，無法再編輯表單（原檔未被更動）。"
-      :"已下載處理版 PDF：含批註、書籤與表單值，表單仍可編輯（原檔未被更動）。");
+      :(state.imageEditCount
+        ?"已下載圖片編輯版 PDF：含原圖片刪除／移動結果、批註、書籤與表單值（原檔未被更動）。"
+        :"已下載處理版 PDF：含批註、書籤與表單值，表單仍可編輯（原檔未被更動）。"));
   }).catch(function(e){
     console.error(e);
     toast("存檔失敗：這份 PDF 可能有加密或特殊格式，目前尚無法寫入。");
@@ -2097,7 +4083,8 @@ function snapshotDoc(){
     formValues:deepCopy(state.formValues),
     fileName:state.fileName,
     currentPage:state.currentPage,
-    scale:state.scale,rotation:state.rotation
+    scale:state.scale,rotation:state.rotation,
+    imageEditCount:state.imageEditCount||0
   };
 }
 function pushDocUndo(){
@@ -2116,7 +4103,8 @@ $("docUndoBtn").onclick=function(){
   loadPdf(snap.bytes,snap.fileName,{
     keepDocHistory:true,
     preserve:{annotations:snap.annotations,bookmarks:snap.bookmarks,formValues:snap.formValues,
-      currentPage:snap.currentPage,scale:snap.scale,rotation:snap.rotation}
+      currentPage:snap.currentPage,scale:snap.scale,rotation:snap.rotation,
+      imageEditCount:snap.imageEditCount||0}
   }).then(function(){toast("已復原上一個文件操作。")}).catch(function(){});
 };
 /*
@@ -2158,7 +4146,8 @@ function transformDoc(mutator,tokens,message,gotoPageNum){
     return loadPdf(out,state.fileName,{
       keepDocHistory:true,
       preserve:{annotations:newAnnotations,bookmarks:newBookmarks,formValues:state.formValues,
-        currentPage:gotoPageNum||state.currentPage,scale:state.scale,rotation:state.rotation}
+        currentPage:gotoPageNum||state.currentPage,scale:state.scale,rotation:state.rotation,
+        imageEditCount:state.imageEditCount||0}
     });
   }).then(function(){
     state.busy=false; updateDocUndoBtn();
@@ -2997,9 +4986,31 @@ $("insertImageBtn").onclick=function(){
 
 /* 供離線 EXE 封裝整合與自動驗證的最小介面（不對外連線） */
 window.PDFTool={
-  version:"phase2",
+  version:"phase2-image-edit-cutout-test",
+  makeSample:makeSample,
+  loadBytes:function(bytes,name){return loadPdf(new Uint8Array(bytes),name||"document.pdf")},
+  cutoutRegion:function(page,rect,bgMode,bgColor){
+    return performCutout(page,rect,bgMode||"white",bgColor||"#ffffff");
+  },
   buildOutputBytes:buildOutputBytes,
   buildExtractBytes:buildExtractBytes,
+  scanImages:scanImages,
+  getImages:function(){
+    return state.imageItems.map(function(it){
+      return {id:it.id,page:it.page,ordinal:it.ordinal,kind:it.kind,
+        ownerType:it.ownerType,resourceName:it.resourceName,
+        bbox:Object.assign({},it.bbox),pixelWidth:it.pixelWidth,
+        pixelHeight:it.pixelHeight,editable:it.editable,reason:it.reason,
+        warnings:it.warnings.slice()};
+    });
+  },
+  selectImage:function(id){setTool("imageEdit");return selectImage(id,{goto:true})},
+  setPendingImageBbox:function(x,y,w,h){setPendingImageFromBbox(x,y,w,h)},
+  applyImageMove:function(){return performImageOperation("move")},
+  deleteSelectedImage:function(){return performImageOperation("delete")},
+  cancelPendingImageEdit:cancelPendingImageEdit,
+  undoImageOperation:undoImageOperation,
+  redoImageOperation:redoImageOperation,
   getSummary:function(){
     return{
       fileName:state.fileName,numPages:state.numPages,currentPage:state.currentPage,
@@ -3007,7 +5018,14 @@ window.PDFTool={
       formFields:state.formFields.map(function(f){return f.name}),
       formValues:deepCopy(state.formValues),
       pageRotations:state.pageRotations.slice(1),
-      selectedPages:selectedPageList()
+      selectedPages:selectedPageList(),
+      images:state.imageItems.length,
+      tool:state.tool,
+      pendingCutout:state.pendingCutout?deepCopy(state.pendingCutout):null,
+      selectedImageId:state.selectedImageId,
+      imageEditCount:state.imageEditCount||0,
+      imageUndoDepth:state.imageUndoStack.length,
+      imageRedoDepth:state.imageRedoStack.length
     };
   }
 };
