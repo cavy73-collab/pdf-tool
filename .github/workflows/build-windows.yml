@@ -13,17 +13,25 @@ jobs:
   build-windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # Pinned to full commit SHAs (supply-chain hardening); comments show
+      # the release each SHA belongs to. Update SHA + comment together.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
 
       - name: Install build tools
+        # Exact versions + integrity hashes come from
+        # build-tools/package-lock.json; npm ci fails if they don't match.
+        # --ignore-scripts: no dependency install script runs automatically;
+        # the Electron binary download below is the one explicit step.
         run: |
-          npm install --no-save electron@45.7.0 @electron/asar
-          node node_modules/electron/install.js
-          dir node_modules\electron\dist
+          npm ci --ignore-scripts --prefix build-tools
+          node build-tools/node_modules/electron/install.js
+          dir build-tools\node_modules\electron\dist
 
       - name: Assemble portable app
         shell: pwsh
@@ -32,12 +40,12 @@ jobs:
           $version = (Get-Content app/package.json | ConvertFrom-Json).version
           $dist = "dist/PDFTool-win32-x64"
           New-Item -ItemType Directory -Force -Path "$dist/resources" | Out-Null
-          Copy-Item "node_modules/electron/dist/*" $dist -Recurse -Force
+          Copy-Item "build-tools/node_modules/electron/dist/*" $dist -Recurse -Force
           if (Test-Path "$dist/resources/default_app.asar") {
             Remove-Item "$dist/resources/default_app.asar" -Force
           }
           Move-Item "$dist/electron.exe" "$dist/PDFTool.exe" -Force
-          & "node_modules/.bin/asar.cmd" pack app "$dist/resources/app.asar"
+          & "build-tools/node_modules/.bin/asar.cmd" pack app "$dist/resources/app.asar"
           if ($LASTEXITCODE -ne 0) { throw "asar pack failed" }
           Get-ChildItem "$dist/locales" -Filter "*.pak" |
             Where-Object { $_.Name -notin @("zh-TW.pak", "en-US.pak") } |
@@ -46,8 +54,9 @@ jobs:
           Get-ChildItem dist
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: PDFTool-win32-x64-portable
           path: dist/*.zip
           if-no-files-found: error
+          retention-days: 30
