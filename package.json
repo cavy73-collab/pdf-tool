@@ -1,9 +1,0 @@
-{
-  "author": "Mario",
-  "description": "Offline PDF reader, annotation, document organization and image editing tool. Files are processed locally.",
-  "license": "MIT",
-  "main": "main.js",
-  "name": "pdf-tool-offline",
-  "productName": "PDF Tool",
-  "version": "0.3.0"
-}
