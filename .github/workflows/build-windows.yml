@@ -20,7 +20,10 @@ jobs:
           node-version: "24"
 
       - name: Install build tools
-        run: npm install --no-save electron@45.7.0 @electron/asar
+        run: |
+          npm install --no-save electron@45.7.0 @electron/asar
+          node node_modules/electron/install.js
+          dir node_modules\electron\dist
 
       - name: Assemble portable app
         shell: pwsh
